@@ -412,7 +412,8 @@
       "Python-urllib/3.7",
       "Python-urllib/3.11",
       "Python-urllib/3.12",
-      "Python-urllib/3.10"
+      "Python-urllib/3.10",
+      "python-urllib3/2.8.0"
     ],
     "description": "Python's built-in URL library for HTTP requests",
     "tags": [
@@ -433,7 +434,9 @@
       "python-requests/2.22.0",
       "python-requests/2.34.2",
       "python-requests/2.28.2",
-      "python-requests/2.31.0"
+      "python-requests/2.31.0",
+      "python-requests/2.32.3",
+      "python-requests/2.32.5"
     ],
     "description": "Popular Python HTTP library for making web requests",
     "tags": [
@@ -452,7 +455,12 @@
       "Python/3.7 aiohttp/3.6.2a2",
       "Python/3.10 aiohttp/3.11.11",
       "Python/3.14 aiohttp/3.14.1",
-      "Python/3.11 aiohttp/3.14.4"
+      "Python/3.11 aiohttp/3.14.4",
+      "Python/3.11 aiohttp/3.13.5",
+      "Python/3.12 aiohttp/3.13.0",
+      "Python/3.12 aiohttp/3.14.3",
+      "Python/3.12 aiohttp/3.9.1",
+      "Python/3.14 aiohttp/3.14.5"
     ],
     "description": "Asynchronous HTTP client library for Python",
     "tags": [
@@ -3633,7 +3641,8 @@
       "Mozilla/5.0 (compatible; heritrix/3.3.0-SNAPSHOT-20140702-2247 +http://archive.org/details/archive.org_bot)",
       "Mozilla/5.0 (compatible; archive.org_bot +http://www.archive.org/details/archive.org_bot)",
       "Mozilla/5.0 (compatible; archive.org_bot +http://archive.org/details/archive.org_bot)",
-      "Mozilla/5.0 (compatible; archive.org_bot; Wayback Machine Live Record; +http://archive.org/details/archive.org_bot)"
+      "Mozilla/5.0 (compatible; archive.org_bot; Wayback Machine Live Record; +http://archive.org/details/archive.org_bot)",
+      "Mozilla/5.0 (compatible; archive.org_bot +http://archive.org/details/archive.org_bot) Zeno/a97483f warc/v0.8.105"
     ],
     "description": "Archive.org web crawler for preservation",
     "tags": [
@@ -5137,7 +5146,9 @@
       "okhttp/3.2.0",
       "okhttp/3.5.0",
       "okhttp/4.1.0",
-      "okhttp/3.14.9"
+      "okhttp/3.14.9",
+      "okhttp/5.0.0-alpha.14",
+      "okhttp/5.5.0"
     ],
     "description": "OkHttp Java HTTP client library",
     "tags": [
@@ -11057,7 +11068,8 @@
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
     ],
     "description": "Meta web indexer bot for Facebook and Instagram content crawling",
     "tags": [
@@ -14118,7 +14130,8 @@
     ],
     "url": "https://datadome.co/bots/hello-world/",
     "instances": [
-      "Hello World"
+      "Hello World",
+      "Hello World/1.0"
     ],
     "description": "Test crawler sending generic requests to verify web server responses",
     "tags": [
@@ -22105,7 +22118,10 @@
     "tags": [
       "monitoring"
     ],
-    "addition_date": "2026/04/26"
+    "addition_date": "2026/04/26",
+    "rdns": [
+      ".deepfield.net"
+    ]
   },
   {
     "match": [
@@ -46564,8 +46580,7 @@
     ],
     "url": "https://truster.info/en/",
     "instances": [
-      "TrustBot/1.0 (+https://truster.info/bot)",
-      "AgentTrustBot/1.0 (id=d579116dc047; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)"
+      "TrustBot/1.0 (+https://truster.info/bot)"
     ],
     "description": "TrustBot crawler",
     "tags": [
@@ -47182,7 +47197,9 @@
     "match": [
       "agentdatabot"
     ],
-    "instances": [],
+    "instances": [
+      "AgentDataBot (+https://useagentdata.com/bot)"
+    ],
     "description": "AgentDataBot AI data crawler",
     "tags": [
       "ai-crawler"
@@ -58023,7 +58040,10 @@
     "tags": [
       "monitoring"
     ],
-    "addition_date": "2026/11/14"
+    "addition_date": "2026/11/14",
+    "rdns": [
+      ".infrawat.ch"
+    ]
   },
   {
     "match": [
@@ -63197,7 +63217,9 @@
       "Jetpack/12.1; WordPress/6.1",
       "Jetpack by WordPress.com (Jetpack 12.0; WordPress 6.2)",
       "Jetpack/12.1; WordPress/6.3",
-      "Jetpack by WordPress.com"
+      "Jetpack by WordPress.com",
+      "Jetpack by WordPress.com (Jetpack 12.1; WordPress 6.4)",
+      "Jetpack by WordPress.com (Jetpack 12.5; WordPress 6.1)"
     ],
     "description": "Jetpack WordPress uptime and site monitoring",
     "tags": [
@@ -63700,5 +63722,315 @@
       "social-preview"
     ],
     "addition_date": "2026/11/26"
+  },
+  {
+    "match": [
+      "agenttrustbot/"
+    ],
+    "url": "https://agenttru.st/crawler",
+    "instances": [
+      "AgentTrustBot/1.0 (id=d579116dc047; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
+      "AgentTrustBot/1.0 (id=c479209439c7; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)"
+    ],
+    "description": "AgentTrust AI agent directory crawler",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "fontscanbot/"
+    ],
+    "url": "https://fontscan.net/fontscanbot",
+    "instances": [
+      "Mozilla/5.0 (compatible; FontScanBot/2.0; +https://fontscan.net/fontscanbot; info@fontscan.net)"
+    ],
+    "description": "FontScan web font detection crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "apcosysbot/"
+    ],
+    "url": "https://apcosys.net",
+    "instances": [
+      "ApcosysBot/1.0 (+https://apcosys.net)"
+    ],
+    "description": "Apcosys web crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "chpbot/"
+    ],
+    "instances": [
+      "CHPBot/1.0 (institution website discovery; polite crawler)"
+    ],
+    "description": "Institution website discovery crawler",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "ipveriq dataset importer"
+    ],
+    "instances": [
+      "IPVeriq dataset importer"
+    ],
+    "description": "IPVeriq IP dataset importer",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "infinitdoccontactfinder/"
+    ],
+    "url": "https://infinitdoc.com",
+    "instances": [
+      "InfinitDocContactFinder/1.0 (+https://infinitdoc.com)"
+    ],
+    "description": "InfinitDoc contact information finder",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "datainsidebot/"
+    ],
+    "url": "https://datainside.ai/crawler",
+    "instances": [
+      "Mozilla/5.0 (compatible; DataInsideBot/1.0; +https://datainside.ai/crawler; hello@datainside.ai)"
+    ],
+    "description": "DataInside AI data crawler",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "goharvest/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; GoHarvest/1.0)"
+    ],
+    "description": "GoHarvest web scraper",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "godseyenet/"
+    ],
+    "url": "https://scanner.syncinity.com/",
+    "instances": [
+      "Mozilla/5.0 (compatible; GodsEyeNet/1.0; +https://scanner.syncinity.com/)"
+    ],
+    "description": "Syncinity GodsEyeNet internet scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "shinkihpbot/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; ShinkiHPBot/1.0)"
+    ],
+    "description": "ShinkiHP web crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "rust_sniffer/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; rust_sniffer/0.1; +https://github.com/)"
+    ],
+    "description": "Rust web sniffer scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "research crawler; operator onion check"
+    ],
+    "instances": [
+      "Mozilla/5.0 (research crawler; operator onion check)"
+    ],
+    "description": "Onion operator research crawler",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "muse-personalagent/"
+    ],
+    "instances": [
+      "Muse-PersonalAgent/0.3"
+    ],
+    "description": "Muse personal AI agent fetcher",
+    "tags": [
+      "ai-fetcher"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "python-socks/"
+    ],
+    "url": "https://github.com/romis2012/python-socks",
+    "instances": [
+      "Python/3.12 python-socks/2.3.0"
+    ],
+    "description": "Python SOCKS proxy client library",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "roasanbot/"
+    ],
+    "url": "https://roasan.com/bot",
+    "instances": [
+      "RoasanBot/1.0 (+https://roasan.com/bot; bots@roasan.com)"
+    ],
+    "description": "Roasan web crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "texttopenoutreachprescreen/"
+    ],
+    "url": "https://texttopen.com",
+    "instances": [
+      "TextToPenOutreachPrescreen/1.0 (+https://texttopen.com; support@texttopen.com)"
+    ],
+    "description": "TextToPen outreach prescreening crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "dulenobot/"
+    ],
+    "instances": [
+      "dulenobot/0.1 (contact: chris+bot@duleno.com)"
+    ],
+    "description": "Duleno web crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "mirendil-ore/"
+    ],
+    "instances": [
+      "mirendil-ore/1.0 (pretraining data; contact data@mirendil.com)"
+    ],
+    "description": "Mirendil AI pretraining data crawler",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "^monitor-sweep/"
+    ],
+    "instances": [
+      "monitor-sweep/1.0"
+    ],
+    "description": "Monitor sweep uptime checker",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "^monitord-discovery/"
+    ],
+    "instances": [
+      "monitord-discovery/1.0"
+    ],
+    "description": "monitord discovery probe",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "remotejobsiq-bot/"
+    ],
+    "url": "https://remotejobsiq.com",
+    "instances": [
+      "remotejobsiq-bot/0.1 (+https://remotejobsiq.com)"
+    ],
+    "description": "RemoteJobsIQ job listing crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "syn-research-scanner/"
+    ],
+    "instances": [
+      "syn-research-scanner/1.0 (Internet measurement; the address contacting you serves an opt-out page on port 80; abuse@synthient.com)"
+    ],
+    "description": "Synthient internet measurement scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/11/29"
+  },
+  {
+    "match": [
+      "taxon-crawler/"
+    ],
+    "instances": [
+      "taxon-crawler/0.1.0"
+    ],
+    "description": "Taxon web crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/11/29"
   }
 ]
