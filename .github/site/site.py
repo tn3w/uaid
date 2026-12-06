@@ -67,7 +67,11 @@ def display_name(token: str, instances: list[str]) -> str:
 
 
 def hostname(url: str) -> str | None:
-    host = urlsplit(url).hostname if "://" in url else None
+    try:
+        host = urlsplit(url).hostname if "://" in url else None
+    except ValueError:
+        return None
+
     return host.removeprefix("www.") if host else None
 
 

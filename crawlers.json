@@ -63708,9 +63708,7 @@
     "match": [
       "pagehubbot/"
     ],
-    "instances": [
-      "Mozilla/5.0 (compatible; PageHubBot/1.0; +https://[DOMAIN]/bot)"
-    ],
+    "instances": [],
     "description": "PageHub web crawler",
     "tags": [
       "seo"
