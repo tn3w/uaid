@@ -20,7 +20,9 @@
       "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/157.0.8103.78 Safari/537.36",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.8037.97 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.88 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.107 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.107 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/117.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.47 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
     ],
     "description": "Google's main web crawling bot for search indexing",
     "tags": [
@@ -151,7 +153,8 @@
       "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
-      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.88 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)"
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.88 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.107 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)"
     ],
     "description": "Google's mobile Ads bot for crawling mobile pages",
     "tags": [
@@ -279,7 +282,8 @@
     "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers",
     "instances": [
       "Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.88 Safari/537.36",
-      "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Mobile Safari/537.36"
+      "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Mobile Safari/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
     ],
     "description": "Google's Storebot for crawling product and e-commerce pages",
     "tags": [
@@ -373,7 +377,8 @@
     "instances": [
       "WGETbot/1.0 (+http://wget.alanreed.org)",
       "Wget/1.14 (linux-gnu)",
-      "Wget/1.20.3 (linux-gnu)"
+      "Wget/1.20.3 (linux-gnu)",
+      "Wget/1.9.1"
     ],
     "description": "GNU Wget command-line tool for downloading web content",
     "tags": [
@@ -418,7 +423,10 @@
       "Python-urllib/3.12",
       "Python-urllib/3.10",
       "python-urllib3/2.8.0",
-      "Python-urllib/3.13"
+      "Python-urllib/3.13",
+      "Python-urllib/3.15",
+      "Python-urllib/3.9",
+      "Python-urllib/3.14"
     ],
     "description": "Python's built-in URL library for HTTP requests",
     "tags": [
@@ -469,7 +477,10 @@
       "Python/3.12 aiohttp/3.14.3",
       "Python/3.12 aiohttp/3.9.1",
       "Python/3.14 aiohttp/3.14.5",
-      "Python/3.12 aiohttp/3.14.5"
+      "Python/3.12 aiohttp/3.14.5",
+      "Python/3.12 aiohttp/3.13.5",
+      "Python/3.12 aiohttp/3.12.15",
+      "Python/3.14 aiohttp/3.14.3"
     ],
     "description": "Asynchronous HTTP client library for Python",
     "tags": [
@@ -485,7 +496,8 @@
     "instances": [
       "python-httpx/0.16.1",
       "python-httpx/0.13.0.dev1",
-      "python-httpx/0.28.1"
+      "python-httpx/0.28.1",
+      "python-httpx/0.21.1"
     ],
     "description": "Modern Python HTTP client with async support",
     "tags": [
@@ -5371,7 +5383,8 @@
     ],
     "instances": [
       "AppEngine-Google; (+http://code.google.com/appengine; appid: example)",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36 AppEngine-Google; (+http://code.google.com/appengine; appid: s~feedly-nikon3)"
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_13_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36 AppEngine-Google; (+http://code.google.com/appengine; appid: s~feedly-nikon3)",
+      "Mozilla/5.0 (Linux; Android 13; Pixel 4a (5G) Build/TQ2A.230505.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/112.0.5615.136 Mobile Safari/537.36 GoogleApp/14.16.27.29.arm64 AppEngine-Google; (+http://code.google.com/appengine; appid: "
     ],
     "description": "Google App Engine web crawler bot",
     "tags": [
@@ -7536,7 +7549,12 @@
       "curl/7.76.1",
       "curl/7.78.0",
       "curl/7.88.1",
-      "curl/8.1.2"
+      "curl/8.1.2",
+      "curl/8.15.0",
+      "curl/8.4.0",
+      "curl/8.18.0",
+      "curl/8.6.0",
+      "curl/8.20.0"
     ],
     "description": "cURL command-line tool for HTTP requests",
     "tags": [
@@ -7686,7 +7704,8 @@
       "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.9038.1080 Mobile Safari/537.36; Bytespider",
       "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)",
       "Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)",
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 7_1_2 like Mac OS X) AppleWebKit/537.36 (KHTML, like Gecko) Version/7.0 Mobile Safari/537.36 (compatible; Bytespider; https://bytedance.sg.larkoffice.com/docx/K5bxdypulop3IIxrJb0lOjLVgFe)"
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 7_1_2 like Mac OS X) AppleWebKit/537.36 (KHTML, like Gecko) Version/7.0 Mobile Safari/537.36 (compatible; Bytespider; https://bytedance.sg.larkoffice.com/docx/K5bxdypulop3IIxrJb0lOjLVgFe)",
+      "Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.0.0 Safari/537.36"
     ],
     "description": "ByteDance Bytespider web crawler bot",
     "tags": [
@@ -8692,7 +8711,9 @@
     "url": "https://www.virustotal.com/gui/home/url",
     "instances": [
       "Mozilla/5.0 (Windows; U; MSIE 9.0; Windows NT 9.0; en-US) AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)",
-      "AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)"
+      "AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36 AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36 AppEngine-Google; (+http://code.google.com/appengine; appid: s~virustotalcloud)"
     ],
     "description": "VirusTotal web crawler for security",
     "tags": [
@@ -9527,7 +9548,8 @@
     ],
     "url": "https://inetdex.com/bot.html",
     "instances": [
-      "INETDEX-BOT/1.5 (Mozilla/5.0; https://inetdex.com/bot.html)"
+      "INETDEX-BOT/1.5 (Mozilla/5.0; https://inetdex.com/bot.html)",
+      "Mozilla/5.0 (compatible; INETDEX-BOT/2.0; +https://inetdex.com/bot.html)"
     ],
     "description": "INETDEX web crawler for indexing",
     "tags": [
@@ -10616,7 +10638,8 @@
     ],
     "url": "https://useragents.io/uas/mozilla-5-0-applewebkit-537-36-khtml-like-gecko-compatible-claudebot-1-0-supportanthropic-com_954fa13a8e1e46d8267fb56e2d48100e",
     "instances": [
-      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)"
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +searchbot@anthropic.com)"
     ],
     "description": "Anthropic Claude search web crawler bot",
     "tags": [
@@ -11141,7 +11164,8 @@
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+      "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
     ],
     "description": "Meta web indexer bot for Facebook and Instagram content crawling",
     "tags": [
@@ -28655,7 +28679,8 @@
       "guzzlehttp/"
     ],
     "instances": [
-      "GuzzleHttp/6.2.1 PHP/7.0.15-0ubuntu0.16.04.4"
+      "GuzzleHttp/6.2.1 PHP/7.0.15-0ubuntu0.16.04.4",
+      "GuzzleHttp/7"
     ],
     "description": "Guzzle PHP HTTP client library",
     "tags": [
@@ -43499,7 +43524,8 @@
     ],
     "url": "https://reflection.ai/legal/reflectionbot",
     "instances": [
-      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/151.0.0.0 Safari/537.36"
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/151.0.0.0 Safari/537.36",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://reflection.ai/bot) Chrome/159.0.0.0 Safari/537.36"
     ],
     "description": "Reflection AI web crawler",
     "tags": [
@@ -46834,7 +46860,8 @@
     ],
     "url": "https://kaupr.com/",
     "instances": [
-      "Mozilla/5.0 (compatible; Kaupr/1.0)"
+      "Mozilla/5.0 (compatible; Kaupr/1.0)",
+      "Mozilla/5.0 (compatible; Kaupr/1.0; +https://kaupr.com/about/crawler)"
     ],
     "description": "Kaupr crawler by Kaupr Limited",
     "tags": [
@@ -63322,7 +63349,10 @@
       "Jetpack/12.1; WordPress/6.2",
       "Jetpack/12.5; WordPress/6.2",
       "Jetpack/12.5; WordPress/6.4",
-      "Jetpack by WordPress.com (Jetpack 13.0; WordPress 6.1)"
+      "Jetpack by WordPress.com (Jetpack 13.0; WordPress 6.1)",
+      "Jetpack/12.0; WordPress/6.4",
+      "Jetpack/13.0; WordPress/6.2",
+      "Jetpack/12.0; WordPress/6.1"
     ],
     "description": "Jetpack WordPress uptime and site monitoring",
     "tags": [
@@ -64118,7 +64148,8 @@
       "syn-research-scanner/"
     ],
     "instances": [
-      "syn-research-scanner/1.0 (Internet measurement; the address contacting you serves an opt-out page on port 80; abuse@synthient.com)"
+      "syn-research-scanner/1.0 (Internet measurement; the address contacting you serves an opt-out page on port 80; abuse@synthient.com)",
+      "syn-research-scanner/1.0 (Internet measurement; the address contacting you serves an opt-out page on port 80)"
     ],
     "description": "Synthient internet measurement scanner",
     "tags": [
@@ -64682,12 +64713,248 @@
     ],
     "instances": [
       "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.26300; en-US) PowerShell/7.6.9",
-      "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9711"
+      "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9711",
+      "Mozilla/5.0 (Windows NT; Windows NT 10.0; es-ES) WindowsPowerShell/5.1.19041.6456",
+      "Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.9818",
+      "Mozilla/5.0 (Windows NT; Windows NT 10.0; pl-PL) WindowsPowerShell/5.1.26100.9711",
+      "Mozilla/5.0 (Windows NT 10.0; Microsoft Windows 10.0.26300; en-US) PowerShell/7.7.0"
     ],
     "description": "PowerShell web cmdlets",
     "tags": [
       "http-library"
     ],
     "addition_date": "2026/12/06"
+  },
+  {
+    "match": [
+      "cmsanalyzerbot/"
+    ],
+    "url": "https://cmsanalyzer.pl/bot.php",
+    "instances": [
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; CMSAnalyzerBot/1.0; +https://cmsanalyzer.pl/bot.php)"
+    ],
+    "description": "CMS Analyzer technology detection crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "northseekbot/"
+    ],
+    "url": "https://northseek.ca/bot/",
+    "instances": [
+      "NorthSeekBot/0.1 (+https://northseek.ca/bot/)"
+    ],
+    "description": "NorthSeek search engine crawler",
+    "tags": [
+      "search-engine"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "stargrep-icons"
+    ],
+    "url": "https://stargrep.com",
+    "instances": [
+      "stargrep-icons (+https://stargrep.com)"
+    ],
+    "description": "Stargrep icon fetcher",
+    "tags": [
+      "social-preview"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "exauser-images/"
+    ],
+    "url": "https://exauser-images.crawler.exa.ai",
+    "instances": [
+      "Mozilla/5.0 (compatible; ExaUser-Images/1.0; +https://exauser-images.crawler.exa.ai)"
+    ],
+    "description": "Exa image fetcher for user requests",
+    "tags": [
+      "ai-fetcher"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "credscan/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; credscan/1.0)"
+    ],
+    "description": "Credential exposure scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "goldorankbot/"
+    ],
+    "url": "https://www.monitorank.com/bot",
+    "instances": [
+      "Mozilla/5.0 (compatible; GoldorankBot/1.0; +https://www.monitorank.com/bot)"
+    ],
+    "description": "Monitorank SEO rank tracking bot",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "shopcheckbot/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; ShopCheckBot/1.0)"
+    ],
+    "description": "Online shop checking bot",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "opensourcealternative.dev-bot/"
+    ],
+    "url": "https://opensourcealternative.dev/about/",
+    "instances": [
+      "opensourcealternative.dev-bot/1.0 (+https://opensourcealternative.dev/about/)"
+    ],
+    "description": "OpenSourceAlternative.dev directory crawler",
+    "tags": [
+      "search-engine"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "apeirascout/"
+    ],
+    "url": "https://apeira.it",
+    "instances": [
+      "Mozilla/5.0 (compatible; ApeiraScout/2.0; +https://apeira.it)"
+    ],
+    "description": "Apeira web crawler",
+    "tags": [
+      "search-engine"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "vitesweep/"
+    ],
+    "instances": [
+      "vitesweep/1.0"
+    ],
+    "description": "Vite dev server exposure scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "ousanbot/"
+    ],
+    "url": "https://ousan.io/bot",
+    "instances": [
+      "Mozilla/5.0 (compatible; OusanBot/1.0; +https://ousan.io/bot)"
+    ],
+    "description": "Ousan web crawler",
+    "tags": [
+      "search-engine"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "freeserpaibot/"
+    ],
+    "url": "https://freeserp.ai",
+    "instances": [
+      "Mozilla/5.0 (compatible; FreeSerpAIBot/1.0; +https://freeserp.ai)"
+    ],
+    "description": "FreeSERP AI search crawler",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "github-wikidata-bot/"
+    ],
+    "url": "https://github.com/konstin/github-wikidata-bot",
+    "instances": [
+      "github-wikidata-bot/0.4.0 (https://github.com/konstin/github-wikidata-bot)"
+    ],
+    "description": "Bot syncing GitHub project data to Wikidata",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "largeriobot/"
+    ],
+    "url": "https://larger.io/bot",
+    "instances": [
+      "Mozilla/5.0 (compatible; LargerioBot/1.0; +https://larger.io/bot)"
+    ],
+    "description": "Larger.io technology detection crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "domainriskbot/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; DomainRiskBot/1.0)"
+    ],
+    "description": "Domain risk assessment scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "backlinkindexbot/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; BacklinkIndexBot/0.1)"
+    ],
+    "description": "Backlink indexing crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/11"
+  },
+  {
+    "match": [
+      "sitemapdwdprobe/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; SitemapDWDProbe/1.0)"
+    ],
+    "description": "Sitemap probing crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/11"
   }
 ]
