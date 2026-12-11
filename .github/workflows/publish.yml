@@ -10,9 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
+      contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+      - run: gh release download robots -p crawler-ips.json --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: uv build
       - uses: pypa/gh-action-pypi-publish@release/v1
