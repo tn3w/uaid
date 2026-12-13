@@ -272,7 +272,7 @@ with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/
 ## Website
 
 `site/` is [uaid.tn3w.dev](https://uaid.tn3w.dev) as one Rust program: the pages and the JSON
-API, with all data built in. `src/lib.rs` exposes it as an `axum::Router`, `src/main.rs` runs
+API, with all data built in. `src/lib.rs` exposes its routes as an `axum::Router`, `src/main.rs` runs
 it on its own:
 
 ```sh

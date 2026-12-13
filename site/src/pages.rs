@@ -14,9 +14,6 @@ const SITE: &str = "https://uaid.tn3w.dev";
 const SHOWN_NETWORKS: usize = 400;
 const SHOWN_TOKENS: usize = 40;
 
-pub const ROBOTS_TXT: &str = "User-agent: *\nDisallow: /api\nDisallow: /?\n\
-    Sitemap: https://uaid.tn3w.dev/sitemap.xml\n";
-
 mod filters {
     #[askama::filter_fn]
     pub fn number(
@@ -709,23 +706,6 @@ fn version_numbers(version: &str) -> Vec<u64> {
         .filter_map(|number| number.parse().ok())
         .take(4)
         .collect()
-}
-
-#[derive(Template)]
-#[template(path = "not_found.html")]
-struct NotFound {
-    page: Page,
-}
-
-pub fn not_found() -> String {
-    render(NotFound {
-        page: Page {
-            path: "/404.html".into(),
-            title: "Not found – uaid".into(),
-            description: "Page not found.".into(),
-            crumbs: vec![],
-        },
-    })
 }
 
 pub fn paths() -> Vec<String> {

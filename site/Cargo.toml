@@ -11,9 +11,13 @@ axum = { version = "0.8", default-features = false, features = [
     "http1", "json", "query", "tokio",
 ] }
 indexmap = { version = "2", features = ["serde"] }
+memory-serve = { version = "2", features = ["force-embed"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+
+[build-dependencies]
+memory-serve = "2"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
