@@ -1,0 +1,27 @@
+[package]
+name = "uaid-site"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+aho-corasick = "1"
+askama = { version = "0.16", default-features = false, features = ["derive", "std"] }
+axum = { version = "0.8", default-features = false, features = [
+    "http1", "json", "query", "tokio",
+] }
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

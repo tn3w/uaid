@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% import "macros.html" as macros %}
+{% block main %}
+<h1>{{ name }} user agent</h1>
+<p class="lede">{{ name }} is a {{ kind }} recognized by uaid in
+{{ count }} sample user agent strings, by the token
+{% for token in tokens -%}
+<code>{{ token }}</code>{% if !loop.last %}, {% endif %}
+{%- else -%}
+in the string
+{%- endfor %}.</p>
+<h2>Latest {{ name }} user agent strings</h2>
+<ul class="uas">
+{%- for (details, sample) in samples -%}
+{% call macros::user_agent(sample, details) %}{% endcall %}
+{%- endfor -%}
+</ul>
+{% for (label, chart) in charts -%}
+<h2>{{ label }}</h2>{{ chart|safe }}
+{%- endfor %}
+<p><a href="/browsers/">All browsers and operating systems</a></p>
+{% endblock %}

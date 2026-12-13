@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% import "macros.html" as macros %}
+{% block main %}
+<h1>{{ tag.title }}</h1>
+<p class="lede">{{ count }} known bots that {{ tag.purpose }}, with their user
+agents, IP verification data and how often websites block them.</p>
+{% if let Some(restricted) = restricted -%}
+<h2>Most restricted in robots.txt</h2>{{ restricted|safe }}
+{%- endif %}
+<h2>Block all {{ tag.title|lower }}</h2>
+<p>robots.txt with all {{ token_count }} tokens:</p>
+<pre><code>{% for token in tokens %}User-agent: {{ token }}
+{% endfor %}{% if is_shortened %}...
+{% endif %}Disallow: /{% if !is_shortened %}
+{% endif %}</code></pre>
+{%- if is_shortened -%}
+<p><a href="/api/robots?tag={{ tag.id }}" rel="nofollow">Download the full file</a></p>
+{%- endif %}
+<h2>All {{ tag.title|lower }}</h2>
+{% call macros::crawlers(entries) %}{% endcall %}
+<p class="tags-inline">Other categories: {% for other in tags if other.id != tag.id -%}
+<a href="/tags/{{ other.id }}/">{{ other.title }}</a> {% endfor %}</p>
+{% endblock %}

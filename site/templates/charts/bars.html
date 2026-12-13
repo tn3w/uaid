@@ -1,0 +1,7 @@
+{% if !rows.is_empty() -%}
+<ul class="bars" aria-label="{{ label }}">
+{%- for row in rows -%}
+<li><span>{% if let Some(link) = row.link %}<a href="{{ link }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}</span><b>{{ row.value }}</b><svg class="strip" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{ row.name }}: {{ row.value }}"><rect width="{{ row.width }}" height="4"/></svg></li>
+{%- endfor -%}
+</ul>
+{%- endif %}

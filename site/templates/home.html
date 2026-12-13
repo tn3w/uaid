@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% import "macros.html" as macros %}
+{% block script %}<script src="/app.js" defer></script>{% endblock %}
+{% block main %}
+<section class="hero">
+<h1>User agent analyzer</h1>
+<p class="lede">Browser, OS, device or bot behind any user agent, and whether an IP
+really belongs to the crawler it claims.</p>
+<form id="analyze" class="analyze" action="/" method="get">
+<textarea id="ua" name="ua" rows="3" spellcheck="false" autocomplete="off"
+aria-label="User agent" placeholder="Paste a user agent"></textarea>
+<div class="row">
+<input id="ip" name="ip" spellcheck="false" autocomplete="off"
+aria-label="IP address, optional" placeholder="IP address (optional)">
+<button type="submit">Analyze</button>
+<button type="button" id="mine" class="quiet">Mine</button>
+</div>
+</form>
+<div id="result" aria-live="polite"><noscript><p class="note">The analyzer needs
+JavaScript; the <a href="/api">JSON API</a> and every other page work without it.</p>
+</noscript></div>
+</section>
+<div class="tiles">
+{%- call macros::tile("crawlers", crawlers) %}{% endcall -%}
+{%- call macros::tile("verifiable by IP", verifiable) %}{% endcall -%}
+{%- call macros::tile("crawler networks", networks) %}{% endcall -%}
+{%- call macros::tile("robots.txt files", analyzed) %}{% endcall -%}
+</div>
+<h2>Most blocked</h2>
+{{ most_blocked|safe }}
+<p class="note">Share of the top {{ sites }} sites restricting it in
+robots.txt. <a href="/robots/">Full report</a></p>
+<h2>Categories</h2>
+<ul class="tags">
+{%- for (tag, count) in tags -%}
+<li><a href="/tags/{{ tag.id }}/">{{ tag.title }}<span>{{ count }}</span></a></li>
+{%- endfor -%}
+</ul>
+<p class="note"><a href="/crawlers/">All {{ crawlers }} crawlers</a> ·
+<a href="/browsers/">Browsers</a></p>
+<h2>robots.txt generator</h2>
+<form id="robots" class="robots" action="/api/robots" method="get">
+<fieldset>
+{%- for (tag, _) in tags -%}
+<label><input type="checkbox" name="tag" value="{{ tag.id }}"> {{ tag.title }}</label>
+{%- endfor -%}
+</fieldset>
+<div class="row">
+<input id="path" name="path" value="/" aria-label="Disallowed path">
+<button type="submit">Generate</button>
+</div>
+</form>
+<pre id="robots-output" hidden></pre>
+<h2>API</h2>
+<pre><code>curl 'https://uaid.tn3w.dev/api?ua=Googlebot/2.1&amp;ip=66.249.66.1'
+curl 'https://uaid.tn3w.dev/api/robots?tag=ai-crawler&amp;path=/'</code></pre>
+<p class="note">JSON, CORS, no key; without <code>ua</code> or <code>ip</code> your own
+request is used. Offline in Python: <code>pip install uaid</code>
+(<a href="https://github.com/tn3w/uaid">GitHub</a>).</p>
+<h2>What is a user agent?</h2>
+<p class="note">The <code>User-Agent</code> header names the software behind a request.
+Anyone can send any value, so a request claiming to be Googlebot is only Googlebot if its
+IP address belongs to Google. uaid checks that offline against the forward-confirmed
+reverse DNS networks and published IP lists of {{ verifiable }} crawlers.</p>
+{% endblock %}

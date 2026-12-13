@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block main %}
+<h1>Browser and operating system user agents</h1>
+<p class="lede">How uaid recognizes {{ browser_count }} browsers and
+{{ system_count }} operating systems, with
+{{ sample_count }} real user agent strings as examples.</p>
+<h2>Browsers</h2>
+{{ browsers|safe }}
+<h2>Operating systems</h2>
+{{ systems|safe }}
+{% endblock %}

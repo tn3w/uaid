@@ -1,0 +1,11 @@
+<svg class="strip" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{ label }}">
+{%- for segment in segments -%}
+{%- if let Some((x, width)) = segment.bar -%}
+<rect class="s{{ loop.index }}" x="{{ x }}" width="{{ width }}" height="4"><title>{{ segment.name }}: {{ segment.value }}</title></rect>
+{%- endif -%}
+{%- endfor -%}
+</svg><p class="legend">
+{%- for segment in segments -%}
+<span class="key"><i class="swatch s{{ loop.index }}"></i>{{ segment.name }} <b>{{ segment.value }}</b> {{ segment.share }}</span>
+{%- endfor -%}
+</p>

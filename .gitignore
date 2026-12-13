@@ -5,3 +5,5 @@ dist/
 src/uaid/rules.json
 .coverage
 target/
+site/data/crawler-info.json
+site/data/robots-*.json

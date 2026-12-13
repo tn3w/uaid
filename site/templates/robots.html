@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% import "macros.html" as macros %}
+{% block main %}
+<h1>robots.txt report: which bots do websites block?</h1>
+<p class="lede">Daily scan of the robots.txt files of the top {{ robots.sites|number }}
+websites in the <a href="https://tranco-list.eu">Tranco list</a>, {{ robots.date }}.
+{{ robots.analyzed|number }} files could be parsed, {{ robots.sitemaps|number }} list a
+sitemap.</p>
+<div class="tiles">
+{%- call macros::tile("Sites checked", robots.sites|number) %}{% endcall -%}
+{%- call macros::tile("robots.txt parsed", robots.analyzed|number) %}{% endcall -%}
+{%- call macros::tile("Block everyone (*)", block_everyone) %}{% endcall -%}
+{%- call macros::tile("User agents named", robots.agents.len()|number) %}{% endcall -%}
+</div>
+<h2>Fetch results</h2>
+{{ results|safe }}
+<h2>Most blocked user agents</h2>
+<p>Number of sites that disallow the whole site for the token.</p>
+{{ most_blocked|safe }}
+<h2>Share of sites restricting the top 5 over time</h2>
+{% if let Some(history) = history %}{{ history|safe }}{% endif %}
+<h2>Content-Signal directives</h2>
+{{ signals|safe }}
+<h2>Top 300 user agents in robots.txt</h2>
+<div class="scroll"><table class=""><thead><tr><th>User agent</th><th>Blocked</th><th>Partly</th><th>Allowed</th><th>Crawl delay</th><th>Restricting</th></tr></thead><tbody>
+{%- for row in rows -%}
+<tr><td>{% if let Some(page) = row.page %}<a href="{{ page }}">{{ row.token }}</a>{% else %}<code>{{ row.token }}</code>{% endif %}</td><td>{{ row.rules.blocked|number }}</td><td>{{ row.rules.partial|number }}</td><td>{{ row.rules.allowed|number }}</td><td>{{ row.rules.delay|number }}</td><td>{{ row.restricting }}</td></tr>
+{%- endfor -%}
+</tbody></table></div>
+<p>Build your own on the <a href="/">analyzer page</a> or download a list per category:
+{% for tag in tags -%}
+<a href="/api/robots?tag={{ tag.id }}" rel="nofollow">{{ tag.title }}</a>{% if !loop.last %} {% endif %}
+{%- endfor %}</p>
+{% endblock %}

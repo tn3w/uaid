@@ -1,0 +1,23 @@
+{% macro icon(domain, size) -%}
+{% if let Some(domain) = domain -%}
+<img class="icon" src="https://icons.duckduckgo.com/ip3/{{ domain|quote }}.ico" width="{{ size }}" height="{{ size }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+{%- else -%}
+<span class="icon blank" aria-hidden="true"></span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro tile(label, value) -%}
+<div class="tile"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+{%- endmacro %}
+
+{% macro crawlers(entries) -%}
+<ul class="crawlers">
+{%- for entry in entries -%}
+<li><a href="{{ entry.page() }}">{% call icon(&entry.domain, 20) %}{% endcall %}<b>{{ entry.name }}</b></a> <span>{{ entry.crawler.info.description }}</span></li>
+{%- endfor -%}
+</ul>
+{%- endmacro %}
+
+{% macro user_agent(value, details) -%}
+<li><code>{{ value }}</code><small>{{ details }} <a href="/?ua={{ value|quote }}" rel="nofollow">analyze</a></small></li>
+{%- endmacro %}

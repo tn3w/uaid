@@ -1,0 +1,147 @@
+{% extends "layout.html" %}
+{% import "macros.html" as macros %}
+{% block main %}
+{%- let name = &entry.name -%}
+{%- let info = &entry.crawler.info -%}
+<article>
+<header class="title">
+{% call macros::icon(&entry.domain, 40) %}{% endcall %}
+<div><h1>{{ name }} <span>user agent</span></h1>
+<p class="lede">{{ info.description }}.</p>
+<p>
+{%- for tag in tags -%}
+<a class="tag" href="/tags/{{ tag.id }}/">{{ tag.title }}</a>{% if !loop.last %} {% endif %}
+{%- endfor %} {% if networks.is_empty() -%}
+<span class="badge">not verifiable by IP</span>
+{%- else -%}
+<span class="badge good">verifiable by IP</span>
+{%- endif %}</p></div>
+</header>
+<div class="tiles">
+{%- call macros::tile("of top sites restrict it", share) %}{% endcall -%}
+{%- call macros::tile("user agents", agent_count) %}{% endcall -%}
+{%- call macros::tile("IP networks", network_count) %}{% endcall -%}
+{%- call macros::tile("addresses seen", addresses_seen) %}{% endcall -%}
+</div>
+<dl class="facts">
+{%- if let Some((url, host)) = website -%}
+<dt>Website</dt><dd><a href="{{ url }}" rel="nofollow noopener">{{ host }}</a>
+{%- if let Some(status) = entry.stats.url_status %} <small>HTTP {{ status }}</small>{% endif -%}
+</dd>
+{%- endif -%}
+<dt>robots.txt token</dt><dd><code>{{ entry.token }}</code></dd>
+<dt>Matched by</dt><dd>
+{%- for rule in entry.crawler.rules -%}
+<code>{{ rule.parts().join(" + ") }}</code>{% if !loop.last %}, {% endif %}
+{%- endfor -%}
+</dd>
+{%- if !depends_on.is_empty() -%}
+<dt>Based on</dt><dd>
+{%- for (token, page) in depends_on -%}
+{% if let Some((name, page)) = page %}<a href="{{ page }}">{{ name }}</a>{% else %}{{ token }}{% endif %}
+{%- if !loop.last %}, {% endif %}
+{%- endfor -%}
+</dd>
+{%- endif -%}
+{%- if !listed_since.is_empty() -%}
+<dt>Listed since</dt><dd>{{ listed_since }}</dd>
+{%- endif -%}
+</dl>
+<h2>User agent strings</h2>
+{% if instances.is_empty() -%}
+<p>No sample recorded yet. uaid matches any user agent containing <code>{{ entry.token }}</code>.</p>
+{%- else -%}
+<ul class="uas">
+{%- for (instance, details) in instances -%}
+{% call macros::user_agent(instance, details) %}{% endcall %}
+{%- endfor -%}
+</ul>
+{%- endif %}
+{% if networks.is_empty() %}
+<h2>Is it really {{ name }}?</h2>
+<p>{{ name }} publishes no IP list or reverse DNS name, so any client can send its user
+agent and the request cannot be verified by address. Treat it like any other visitor:
+rate limits and robots.txt apply.</p>
+{% else %}
+<h2>Verify an IP address</h2>
+<p>Anyone can copy a user agent. A request is from {{ name }} only if its address is in one
+of these networks.</p>
+<ul class="networks">
+{%- for network in networks -%}
+<li>{% if let Some(host) = network.host -%}
+<a href="{{ network.key }}" rel="nofollow noopener">{{ host }}</a>
+{%- else -%}
+<code>*{{ network.key }}</code>
+{%- endif -%}
+{%- if network.shown.is_empty() -%}
+<small>no confirmed networks yet</small>
+{%- else -%}
+<details><summary>{{ network.count }} networks · {{ network.addresses }} IPv4</summary><pre>{{ network.shown }}{% if let Some(hidden) = network.hidden %}
+… {{ hidden }} more{% endif %}</pre></details>
+{%- endif -%}
+</li>
+{%- endfor -%}
+</ul>
+<form class="inline" action="/" method="get">
+<input type="hidden" name="ua" value="{{ sample }}">
+<input name="ip" placeholder="IP address" aria-label="IP address" required>
+<button type="submit">Verify</button>
+</form>
+{% if let Some(suffix) = info.rdns.first() -%}
+<details><summary>Check by hand</summary><pre><code>host 192.0.2.1
+# 1.2.0.192.in-addr.arpa domain name pointer crawl-1{{ suffix }}.
+host crawl-1{{ suffix }}
+# must resolve back to 192.0.2.1</code></pre></details>
+{%- endif %}
+{% endif %}
+{% if let Some(robots) = entry.stats.robots.as_ref() %}
+<h2>Blocked by {{ share }} of top sites</h2>
+<p>robots.txt of the top {{ sites }} websites (Tranco,
+{{ date }}). {{ robots.delay|number }} set a crawl delay.</p>
+{% if let Some(rules) = rules %}{{ rules|safe }}{% endif %}
+{% if let Some(history) = history %}{{ history|safe }}{% endif %}
+<h3>Block {{ name }}</h3>
+<pre><code>User-agent: {{ entry.token }}
+Disallow: /</code></pre>
+{% else %}
+<h2>Block {{ name }}</h2>
+<pre><code>User-agent: {{ entry.token }}
+Disallow: /</code></pre>
+<p>None of the top {{ sites }} websites name it in robots.txt.</p>
+{% endif %}
+{% if let Some(seen) = entry.stats.observed.as_ref() %}
+<h2>Seen in the wild</h2>
+<div class="tiles">
+{%- call macros::tile("requests", seen.requests|number) %}{% endcall -%}
+{%- call macros::tile("addresses", seen.ips|number) %}{% endcall -%}
+{%- call macros::tile("verified", seen.verified|number) %}{% endcall -%}
+{%- call macros::tile("fetched robots.txt", seen.robots_txt|number) %}{% endcall -%}
+</div>
+<p class="note">{{ seen.first_seen }} to {{ seen.last_seen }} on the
+<a href="https://github.com/tn3w/opendata">tn3w open data</a> sensors.</p>
+{% endif %}
+{% if !operators.is_empty() %}
+<h2>Operator</h2>
+<ul class="operators">
+{%- for operator in operators -%}
+<li>{% call macros::icon(Some(&operator.domain), 16) %}{% endcall %} <b>{{ operator.domain }}</b> <small>{{ operator.details }}</small>
+{%- if !operator.dns.is_empty() -%}
+<details><summary>DNS</summary><pre><code>{{ operator.dns }}</code></pre></details>
+{%- endif -%}
+</li>
+{%- endfor -%}
+</ul>
+{% endif %}
+<h2>Detect in code</h2>
+<pre><code>import uaid
+
+uaid.identify({{ sample|literal }})
+uaid.verify({{ sample|literal }}, ip)</code></pre>
+<h2>Similar</h2>
+<p class="chips">
+{%- for other in similar -%}
+<a href="{{ other.page() }}">{% call macros::icon(&other.domain, 16) %}{% endcall %}{{ other.name }}</a>
+{%- endfor -%}
+</p>
+</article>
+{% endblock %}

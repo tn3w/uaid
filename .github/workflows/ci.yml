@@ -23,13 +23,16 @@ jobs:
       - run: uv run pytest
       - run: uv build
 
-  api:
+  site:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: .github/api
+        working-directory: site
     steps:
       - uses: actions/checkout@v7
+      - run: gh release download robots -D data -p crawler-info.json -p 'robots-*.json'
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: cargo fmt --check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked --release

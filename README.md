@@ -268,3 +268,15 @@ with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/
   the `url_status` of its info page, `observed` traffic from
   [tn3w/opendata](https://github.com/tn3w/opendata) (addresses, requests, addresses that
   fetched robots.txt, verified addresses, first and last seen) and its robots.txt stats.
+
+## Website
+
+`site/` is [uaid.tn3w.dev](https://uaid.tn3w.dev) as one Rust program: the pages and the JSON
+API, with all data built in. `src/lib.rs` exposes it as an `axum::Router`, `src/main.rs` runs
+it on its own:
+
+```sh
+cd site
+gh release download robots -D data -p crawler-info.json -p 'robots-*.json'
+cargo run --release                  # http://127.0.0.1:8000
+```

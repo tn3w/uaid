@@ -17,7 +17,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: cargo
-    directory: /.github/api
+    directory: /site
     schedule:
       interval: weekly
     groups:

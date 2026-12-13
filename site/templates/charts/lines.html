@@ -1,0 +1,18 @@
+<svg class="chart" viewBox="0 0 640 220" role="img" aria-label="{{ label }}">
+{%- for (line, text, value) in grid -%}
+<line class="grid" x1="48" x2="640" y1="{{ line }}" y2="{{ line }}"/><text class="axis" x="42" y="{{ text }}" text-anchor="end">{{ value }}</text>
+{%- endfor -%}
+{%- for (x, anchor, date) in dates -%}
+<text class="axis" x="{{ x }}" y="214" text-anchor="{{ anchor }}">{{ date }}</text>
+{%- endfor -%}
+{%- for line in lines -%}
+<g class="s{{ loop.index }}"><title>{{ line.name }}: {{ line.latest }} on {{ line.date }}</title><polyline class="line" points="{{ line.points }}"/><circle class="dot" cx="{{ line.end.0 }}" cy="{{ line.end.1 }}" r="4"/></g>
+{%- endfor -%}
+</svg>
+{%- if lines.len() > 1 -%}
+<p class="legend">
+{%- for line in lines -%}
+<span class="key"><i class="swatch s{{ loop.index }}"></i>{{ line.name }} {{ line.latest }}</span>
+{%- endfor -%}
+</p>
+{%- endif -%}
