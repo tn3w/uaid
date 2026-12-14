@@ -1,0 +1,26 @@
+# ua.tn3w.dev
+
+> Free API for user agents: browser, operating system, device or crawler, and whether an IP address
+> really belongs to that crawler. No key, open to every website, 1,000 requests in 10 seconds.
+
+`GET https://ua.tn3w.dev/api?ua=Googlebot/2.1&ip=66.249.66.1` answers as JSON. Only `verified` says
+whether a crawler is genuine.
+
+## API
+
+- [OpenAPI](https://ua.tn3w.dev/openapi.json): every request and the full schema of the answers
+- [Documentation](https://ua.tn3w.dev/docs): the same for people
+- [MCP server](https://ua.tn3w.dev/mcp): streamable HTTP, no login, tools `analyze_user_agent` and
+  `generate_robots_txt`
+- [Instructions for agents](https://ua.tn3w.dev/.well-known/agent-skills/user-agent-check/SKILL.md):
+  which request answers which question, and how to read the answer
+
+## Data
+
+- [All crawlers](https://ua.tn3w.dev/crawlers/): one page per crawler
+- [Downloads](https://ua.tn3w.dev/downloads/): detection rules, crawler networks and robots.txt
+  statistics
+
+## Optional
+
+- [Source code](https://github.com/tn3w/uaid): Python package for offline use

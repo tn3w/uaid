@@ -272,8 +272,8 @@ with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/
 ## Website
 
 `site/` is [ua.tn3w.dev](https://ua.tn3w.dev) as one Rust program: the pages and the JSON
-API. It reads the data from a directory and ends when the files there change, so that its supervisor
-starts it with the new ones. The same files are at
+API, described in [openapi.json](https://ua.tn3w.dev/docs), and an MCP server for agents at `/mcp`.
+It reads the data once from a directory, the files are also at
 [ua.tn3w.dev/downloads/](https://ua.tn3w.dev/downloads/). `--check <directory>` only tests them.
 
 ```sh

@@ -1,0 +1,449 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "uaid user agent API",
+    "summary": "Browser, system, device or crawler behind any user agent, and whether an IP address really belongs to that crawler",
+    "description": "Free, without a key and open to every website (CORS). Nothing you send is logged. The data is renewed every day.\n\nAnyone can send any user agent. Only `verified` says whether a crawler is genuine.\n\n**Limit:** 1,000 requests in 10 seconds per address, above that 429 for 10 seconds. For more, use it offline: `pip install uaid`, or the [data files](https://ua.tn3w.dev/downloads/).\n\n**For agents:** MCP server at `https://ua.tn3w.dev/mcp`, instructions at [llms.txt](https://ua.tn3w.dev/llms.txt).",
+    "version": "1.0.0",
+    "contact": {
+      "name": "TN3W",
+      "url": "https://github.com/tn3w/uaid/issues"
+    },
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://ua.tn3w.dev"
+    }
+  ],
+  "security": [],
+  "externalDocs": {
+    "description": "Source code and Python package",
+    "url": "https://github.com/tn3w/uaid"
+  },
+  "tags": [
+    {
+      "name": "User agents"
+    },
+    {
+      "name": "robots.txt"
+    }
+  ],
+  "paths": {
+    "/api": {
+      "get": {
+        "operationId": "analyze",
+        "tags": [
+          "User agents"
+        ],
+        "summary": "Analyze a user agent",
+        "description": "Without `ua` or `ip` the values of your own request are used.",
+        "parameters": [
+          {
+            "name": "ua",
+            "in": "query",
+            "description": "User agent, only the first 4,096 characters are analyzed",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Googlebot/2.1"
+          },
+          {
+            "name": "ip",
+            "in": "query",
+            "description": "IPv4 or IPv6 address to check against the networks of crawlers",
+            "schema": {
+              "type": "string"
+            },
+            "example": "66.249.66.1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analysis. With an invalid `ip` it has the field `error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Analysis"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/api/robots": {
+      "get": {
+        "operationId": "robots",
+        "tags": [
+          "robots.txt"
+        ],
+        "summary": "Generate robots.txt rules",
+        "description": "One `User-agent` line per crawler of the chosen categories and one `Disallow` line.",
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "query",
+            "description": "Category to block, can be repeated. Unknown ones are ignored.",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "search-engine",
+                  "ai-crawler",
+                  "ai-fetcher",
+                  "seo",
+                  "monitoring",
+                  "http-library",
+                  "scanner",
+                  "feed-reader",
+                  "social-preview",
+                  "advertising",
+                  "academic",
+                  "archiver",
+                  "browser-automation"
+                ]
+              }
+            },
+            "example": [
+              "ai-crawler"
+            ]
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "description": "Disallowed path, a single line",
+            "schema": {
+              "type": "string",
+              "default": "/"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rules, or the comment `# no category chosen`",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "User-agent: gptbot\nDisallow: /\n"
+              }
+            }
+          },
+          "400": {
+            "description": "`path` has more than one line",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "path must be a single line\n"
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "TooManyRequests": {
+        "description": "More than 1,000 requests in 10 seconds, wait 10 seconds",
+        "content": {
+          "text/html": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Analysis": {
+        "type": "object",
+        "description": "Fields without a value are left out.",
+        "required": [
+          "user_agent",
+          "bot"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "user_agent": {
+            "type": "string",
+            "description": "The analyzed user agent",
+            "examples": [
+              "Googlebot/2.1"
+            ]
+          },
+          "bot": {
+            "type": "boolean",
+            "description": "Crawler, tool or other program instead of a browser"
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Why it counts as a bot: `database` for a known crawler, otherwise suspicious parts",
+            "examples": [
+              [
+                "database",
+                "bot"
+              ]
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the bot",
+            "examples": [
+              "Googlebot"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "description": "Version of the bot",
+            "examples": [
+              "2.1"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "What a known crawler does"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "search-engine",
+                "ai-crawler",
+                "ai-fetcher",
+                "seo",
+                "monitoring",
+                "http-library",
+                "scanner",
+                "feed-reader",
+                "social-preview",
+                "advertising",
+                "academic",
+                "archiver",
+                "browser-automation"
+              ]
+            },
+            "description": "Categories of a known crawler",
+            "examples": [
+              [
+                "search-engine"
+              ]
+            ]
+          },
+          "url": {
+            "type": "string",
+            "description": "Information page of a known crawler",
+            "examples": [
+              "http://www.google.com/bot.html"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "description": "Path of its page on ua.tn3w.dev",
+            "examples": [
+              "/crawlers/googlebot/"
+            ]
+          },
+          "rdns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Endings of the reverse DNS names its addresses have",
+            "examples": [
+              [
+                ".googlebot.com"
+              ]
+            ]
+          },
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of its published address lists"
+          },
+          "browser": {
+            "type": "string",
+            "description": "Browser",
+            "examples": [
+              "Firefox"
+            ]
+          },
+          "browser_version": {
+            "type": "string",
+            "description": "Version of the browser",
+            "examples": [
+              "128.0"
+            ]
+          },
+          "engine": {
+            "type": "string",
+            "description": "Rendering engine",
+            "examples": [
+              "Gecko"
+            ]
+          },
+          "engine_version": {
+            "type": "string",
+            "description": "Version of the engine"
+          },
+          "os": {
+            "type": "string",
+            "description": "Operating system",
+            "examples": [
+              "Windows"
+            ]
+          },
+          "os_version": {
+            "type": "string",
+            "description": "Version of the operating system",
+            "examples": [
+              "10.0"
+            ]
+          },
+          "device": {
+            "type": "string",
+            "description": "Kind of device",
+            "enum": [
+              "console",
+              "desktop",
+              "mobile",
+              "tablet",
+              "tv",
+              "wearable"
+            ]
+          },
+          "brand": {
+            "type": "string",
+            "description": "Manufacturer of the device",
+            "examples": [
+              "Samsung"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Model of the device",
+            "examples": [
+              "SM-G991B"
+            ]
+          },
+          "cpu": {
+            "type": "string",
+            "description": "Processor architecture",
+            "examples": [
+              "arm64"
+            ]
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Web addresses in the user agent"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Email addresses in the user agent"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Languages in the user agent",
+            "examples": [
+              [
+                "de-DE"
+              ]
+            ]
+          },
+          "ip": {
+            "type": "string",
+            "description": "The checked IP address",
+            "examples": [
+              "66.249.66.1"
+            ]
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Crawler networks that contain the address",
+            "examples": [
+              [
+                ".googlebot.com"
+              ]
+            ]
+          },
+          "owners": {
+            "type": "array",
+            "description": "Crawlers that use these networks",
+            "items": {
+              "$ref": "#/components/schemas/Owner"
+            }
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Whether the address belongs to the crawler the user agent claims. Missing if the crawler publishes no networks."
+          },
+          "error": {
+            "type": "string",
+            "description": "Set if `ip` is not an IP address",
+            "examples": [
+              "not an IP address"
+            ]
+          }
+        }
+      },
+      "Owner": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "page"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the crawler",
+            "examples": [
+              "Googlebot"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "description": "Path of its page on ua.tn3w.dev",
+            "examples": [
+              "/crawlers/googlebot/"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "user-agent-check",
+      "type": "skill-md",
+      "description": "Identify the browser, operating system, device or crawler behind a user agent, check whether an IP address really belongs to the crawler it claims to be, and write robots.txt rules that block categories of crawlers. Use when a task involves access logs, bots or robots.txt.",
+      "url": "/.well-known/agent-skills/user-agent-check/SKILL.md",
+      "digest": "sha256:564cbf0e02edaf060d2fe9e1f9718c5d205cf1d7dd1c7c5039298476f68668a2"
+    }
+  ]
+}

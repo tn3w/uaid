@@ -713,7 +713,8 @@ pub fn paths() -> Vec<String> {
 
 pub fn sitemap() -> String {
     let date = &CRAWLER_IPS.date;
-    let urls: String = paths()
+    let urls: String = [paths(), vec!["/docs".into()]]
+        .concat()
         .iter()
         .map(|path| {
             format!("<url><loc>{SITE}{path}</loc><lastmod>{date}</lastmod></url>")

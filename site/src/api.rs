@@ -34,7 +34,7 @@ fn owners(keys: &[&str]) -> Vec<Value> {
         .collect()
 }
 
-fn describe(user_agent: &str, ip: &str) -> Map<String, Value> {
+pub fn describe(user_agent: &str, ip: &str) -> Map<String, Value> {
     let mut result = Map::new();
     result.insert("user_agent".into(), user_agent.into());
     result.extend(uaid::identify(user_agent));

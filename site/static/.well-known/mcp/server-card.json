@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "dev.tn3w/ua",
+  "version": "1.0.0",
+  "title": "User agent check",
+  "description": "Browser, system, device or crawler behind a user agent, and whether a crawler is genuine",
+  "websiteUrl": "https://ua.tn3w.dev/",
+  "repository": { "url": "https://github.com/tn3w/uaid", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://ua.tn3w.dev/mcp" }]
+}

@@ -1,0 +1,17 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://ua.tn3w.dev/",
+      "service-desc": [
+        { "href": "https://ua.tn3w.dev/openapi.json", "type": "application/json" }
+      ],
+      "service-doc": [
+        { "href": "https://ua.tn3w.dev/docs", "type": "text/html" },
+        { "href": "https://ua.tn3w.dev/llms.txt", "type": "text/plain" }
+      ],
+      "service-meta": [
+        { "href": "https://ua.tn3w.dev/.well-known/mcp/server-card.json", "type": "application/json" }
+      ]
+    }
+  ]
+}

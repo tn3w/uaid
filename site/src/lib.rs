@@ -1,6 +1,7 @@
 mod api;
 mod catalog;
 mod charts;
+mod mcp;
 mod pages;
 mod uaid;
 
@@ -16,16 +17,8 @@ use axum::{
     routing::get,
 };
 use catalog::{CATALOG, Field};
-use std::{
-    fs,
-    net::SocketAddr,
-    path::{Path as FilePath, PathBuf},
-    sync::LazyLock,
-    time::{Duration, SystemTime},
-};
-use tokio::time::sleep;
+use std::{net::SocketAddr, path::PathBuf, sync::LazyLock};
 
-const CHECK_INTERVAL: Duration = Duration::from_secs(60);
 const CACHE: &str = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
 
 pub fn load(directory: impl Into<PathBuf>) {
@@ -33,17 +26,6 @@ pub fn load(directory: impl Into<PathBuf>) {
     LazyLock::force(&CATALOG);
     LazyLock::force(&uaid::RULES);
     LazyLock::force(&uaid::BOUNDS);
-}
-
-pub async fn changed(directory: impl AsRef<FilePath>, loaded: SystemTime) {
-    while modified(&directory) == loaded {
-        sleep(CHECK_INTERVAL).await;
-    }
-}
-
-pub fn modified(directory: impl AsRef<FilePath>) -> SystemTime {
-    let metadata = fs::metadata(directory).expect("the data directory exists");
-    metadata.modified().expect("directories have a time")
 }
 
 pub async fn trust_local_proxy(
@@ -84,6 +66,7 @@ pub fn router() -> Router {
         .merge(slash_redirects())
         .layer(map_response(add_cache))
         .merge(api::router())
+        .route_service("/mcp", mcp::service())
 }
 
 async fn crawler(Path(slug): Path<String>) -> Response {
