@@ -266,7 +266,7 @@ with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/
   `robots.txt` and `security.txt`, MX and SPF records, and RDAP registration date,
   registrar and registrant (when published). Per crawler, keyed by the first `match` rule,
   the `url_status` of its info page, `observed` traffic from
-  [tn3w/opendata](https://github.com/tn3w/opendata) (addresses, requests, addresses that
+  [ip.tn3w.dev](https://ip.tn3w.dev/downloads/crawlers.json) (addresses, requests, addresses that
   fetched robots.txt, verified addresses, first and last seen) and its robots.txt stats.
 
 ## Website
