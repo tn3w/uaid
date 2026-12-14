@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api
 Disallow: /?
-Sitemap: https://uaid.tn3w.dev/sitemap.xml
+Sitemap: https://ua.tn3w.dev/sitemap.xml

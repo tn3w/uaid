@@ -16,7 +16,7 @@ pub fn router() -> Router {
     Router::new()
         .route("/api", get(api))
         .route("/api/robots", get(robots))
-        .layer(map_response(add_headers))
+        .layer(map_response(never_cache))
 }
 
 fn first<'a>(query: &'a [(String, String)], name: &str) -> Option<&'a str> {
@@ -69,7 +69,7 @@ async fn api(
     let own_agent = headers.get(header::USER_AGENT);
     let own_agent = own_agent.map(HeaderValue::as_bytes).unwrap_or_default();
     let own_agent = String::from_utf8_lossy(own_agent);
-    let own_ip = visitor.ip().to_string();
+    let own_ip = visitor.ip().to_canonical().to_string();
 
     let user_agent = first(&query, "ua").unwrap_or(&own_agent);
     let ip = first(&query, "ip").unwrap_or(&own_ip);
@@ -89,13 +89,10 @@ async fn robots(Query(query): Parameters) -> Response {
     }
 }
 
-async fn add_headers(mut response: Response) -> Response {
-    let headers = response.headers_mut();
-    for (name, value) in [
-        (header::CACHE_CONTROL, "no-store"),
-        (header::ACCESS_CONTROL_ALLOW_ORIGIN, "*"),
-    ] {
-        headers.insert(name, HeaderValue::from_static(value));
-    }
+async fn never_cache(mut response: Response) -> Response {
+    let no_store = HeaderValue::from_static("no-store");
+    response
+        .headers_mut()
+        .insert(header::CACHE_CONTROL, no_store);
     response
 }

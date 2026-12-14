@@ -1,7 +1,18 @@
-use crate::uaid::{self, CRAWLER_IPS, CRAWLERS, Crawler, RULE_EDGES, parse};
+use crate::uaid::{self, CRAWLER_IPS, CRAWLERS, Crawler, RULE_EDGES, open, parse};
 use indexmap::{IndexMap, IndexSet};
-use serde::Deserialize;
-use std::{collections::HashMap, sync::LazyLock};
+use serde::{
+    Deserialize, Deserializer,
+    de::{IgnoredAny, MapAccess, Visitor},
+};
+use std::{
+    cmp::Reverse,
+    collections::{HashMap, HashSet},
+    fmt,
+    io::BufRead,
+    sync::LazyLock,
+};
+
+const SHOWN_SAMPLES: usize = 25;
 
 pub static CATALOG: LazyLock<Catalog> = LazyLock::new(Catalog::load);
 
@@ -145,10 +156,40 @@ pub struct Robots {
     pub agents: IndexMap<String, Restrictions>,
 }
 
+type Shares = HashMap<String, Box<[Option<f32>]>>;
+
 #[derive(Deserialize)]
 pub struct History {
     pub dates: Vec<String>,
-    pub agents: HashMap<String, Vec<Option<f64>>>,
+    #[serde(deserialize_with = "shares_of_crawlers")]
+    pub agents: Shares,
+}
+
+struct SharesOfCrawlers;
+
+impl<'de> Visitor<'de> for SharesOfCrawlers {
+    type Value = Shares;
+
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+        formatter.write_str("shares by user agent")
+    }
+
+    fn visit_map<M: MapAccess<'de>>(self, mut map: M) -> Result<Shares, M::Error> {
+        let tokens: HashSet<_> = CRAWLERS.iter().map(Crawler::token).collect();
+        let mut shares = Shares::new();
+        while let Some(agent) = map.next_key::<String>()? {
+            if tokens.contains(agent.as_str()) {
+                shares.insert(agent, map.next_value()?);
+            } else {
+                map.next_value::<IgnoredAny>()?;
+            }
+        }
+        Ok(shares)
+    }
+}
+
+fn shares_of_crawlers<'de, D: Deserializer<'de>>(source: D) -> Result<Shares, D::Error> {
+    source.deserialize_map(SharesOfCrawlers)
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -159,7 +200,8 @@ pub enum Field {
 
 #[derive(Default)]
 pub struct Family {
-    pub samples: Vec<(String, &'static str)>,
+    pub count: usize,
+    pub newest: Vec<(String, String)>,
     pub counts: HashMap<&'static str, IndexMap<String, usize>>,
 }
 
@@ -237,29 +279,17 @@ impl Entry {
 
 impl Catalog {
     fn load() -> Self {
-        let mut info: CrawlerInfo = parse(include_str!("../data/crawler-info.json"));
+        let (sample_count, [browsers, systems]) = families();
+        let mut info: CrawlerInfo = parse("crawler-info.json");
         let entries = entries(&mut info.crawlers);
-        let robots = parse(include_str!("../data/robots-today.json"));
-        let history = parse(include_str!("../data/robots-history.json"));
-        let samples = [
-            include_str!("../data/browsers.txt"),
-            include_str!("../data/modern_browsers.txt"),
-        ];
-        let samples: Vec<&'static str> = samples
-            .into_iter()
-            .flat_map(str::lines)
-            .map(str::trim)
-            .filter(|sample| !sample.is_empty())
-            .collect();
-        let [browsers, systems] = families(&samples);
 
         let mut catalog = Self {
             domains: info.domains,
-            robots,
-            history,
+            robots: parse("robots-today.json"),
+            history: parse("robots-history.json"),
             browsers,
             systems,
-            sample_count: samples.len(),
+            sample_count,
             by_slug: HashMap::new(),
             by_token: HashMap::new(),
             by_pattern: HashMap::new(),
@@ -320,12 +350,35 @@ impl Catalog {
     }
 }
 
+impl Family {
+    fn add(&mut self, version: &str, sample: &str) {
+        self.count += 1;
+        let order = Reverse(version_numbers(version));
+        let position = self
+            .newest
+            .partition_point(|(other, _)| Reverse(version_numbers(other)) <= order);
+        let sample = (version.to_string(), sample.to_string());
+        if position < SHOWN_SAMPLES && !self.newest.contains(&sample) {
+            self.newest.insert(position, sample);
+            self.newest.truncate(SHOWN_SAMPLES);
+        }
+    }
+}
+
+fn version_numbers(version: &str) -> Vec<u64> {
+    let numbers = version.split(|character: char| !character.is_ascii_digit());
+    numbers
+        .filter_map(|number| number.parse().ok())
+        .take(4)
+        .collect()
+}
+
 fn entries(stats: &mut HashMap<String, Stats>) -> Vec<Entry> {
     let mut seen: HashMap<String, usize> = HashMap::new();
     let mut entries = Vec::new();
     for crawler in CRAWLERS.iter() {
         let parts = crawler.rules[0].parts();
-        let token = parts[0].trim_matches(RULE_EDGES);
+        let token = crawler.token();
         let mut slug = slugify(token);
         let count = seen.entry(slug.clone()).or_default();
         *count += 1;
@@ -344,9 +397,14 @@ fn entries(stats: &mut HashMap<String, Stats>) -> Vec<Entry> {
     entries
 }
 
-fn families(samples: &[&'static str]) -> [Families; 2] {
+fn families() -> (usize, [Families; 2]) {
+    let mut sample_count = 0;
     let mut found = [Families::new(), Families::new()];
-    for sample in samples {
+    let files = ["browsers.txt", "modern_browsers.txt"];
+    for line in files.into_iter().flat_map(|file| open(file).lines()) {
+        let line = line.expect("samples are text");
+        let sample = line.trim();
+        sample_count += 1;
         let parsed = uaid::identify(sample);
         if parsed["bot"] == true {
             continue;
@@ -358,9 +416,7 @@ fn families(samples: &[&'static str]) -> [Families; 2] {
             };
             let version = value(&format!("{}_version", field.key()));
             let family = families.entry(name.into()).or_default();
-            family
-                .samples
-                .push((version.unwrap_or_default().into(), sample));
+            family.add(version.unwrap_or_default(), sample);
 
             let major = version.unwrap_or("Unknown").split('.').next();
             let counted = ["browser", "engine", "os", "device"];
@@ -372,10 +428,9 @@ fn families(samples: &[&'static str]) -> [Families; 2] {
         }
     }
     for families in &mut found {
-        families
-            .sort_by(|_, left, _, right| right.samples.len().cmp(&left.samples.len()));
+        families.sort_by(|_, left, _, right| right.count.cmp(&left.count));
     }
-    found
+    (sample_count, found)
 }
 
 pub fn slugify(text: &str) -> String {

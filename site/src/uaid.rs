@@ -5,8 +5,11 @@ use serde_json::{Map, Value, json};
 use std::{
     cmp::Reverse,
     collections::BTreeMap,
+    fs::File,
+    io::BufReader,
     net::{AddrParseError, IpAddr},
-    sync::LazyLock,
+    path::PathBuf,
+    sync::{LazyLock, OnceLock},
 };
 
 pub const RULE_EDGES: &[char] = &['^', '/', ' ', ';', '(', ')'];
@@ -29,14 +32,14 @@ const NOT_MODELS: [&str; 9] = [
     "rv:",
 ];
 
-pub static CRAWLERS: LazyLock<Vec<Crawler>> =
-    LazyLock::new(|| parse(include_str!("../data/crawlers.json")));
+pub static DIRECTORY: OnceLock<PathBuf> = OnceLock::new();
+pub static CRAWLERS: LazyLock<Vec<Crawler>> = LazyLock::new(|| parse("crawlers.json"));
 pub static BROWSERS: LazyLock<IndexMap<String, Vec<Token>>> =
-    LazyLock::new(|| parse(include_str!("../data/browsers.json")));
+    LazyLock::new(|| parse("browsers.json"));
 pub static CRAWLER_IPS: LazyLock<CrawlerIps> =
-    LazyLock::new(|| parse(include_str!("../data/crawler-ips.json")));
-static RULES: LazyLock<Rules> = LazyLock::new(Rules::build);
-static BOUNDS: LazyLock<IndexMap<&str, Vec<u128>>> = LazyLock::new(|| {
+    LazyLock::new(|| parse("crawler-ips.json"));
+pub static RULES: LazyLock<Rules> = LazyLock::new(Rules::build);
+pub static BOUNDS: LazyLock<IndexMap<&str, Vec<u128>>> = LazyLock::new(|| {
     let networks = CRAWLER_IPS.rdns.iter().chain(&CRAWLER_IPS.ranges);
     networks
         .map(|(key, networks)| (key.as_str(), bounds(networks)))
@@ -89,13 +92,24 @@ pub struct CrawlerIps {
     pub ranges: IndexMap<String, Vec<String>>,
 }
 
-struct Rules {
+pub struct Rules {
     sorted: Vec<(&'static Rule, &'static Crawler)>,
     finder: AhoCorasick,
 }
 
-pub fn parse<T: DeserializeOwned>(json: &str) -> T {
-    serde_json::from_str(json).expect("bundled data is valid")
+pub fn open(file: &str) -> BufReader<File> {
+    let path = DIRECTORY.get().expect("a data directory").join(file);
+    BufReader::new(File::open(path).unwrap_or_else(|error| panic!("{file}: {error}")))
+}
+
+pub fn parse<T: DeserializeOwned>(file: &str) -> T {
+    serde_json::from_reader(open(file)).unwrap_or_else(|error| panic!("{file}: {error}"))
+}
+
+impl Crawler {
+    pub fn token(&self) -> &str {
+        self.rules[0].parts()[0].trim_matches(RULE_EDGES)
+    }
 }
 
 impl Rule {
@@ -324,7 +338,7 @@ fn number(address: IpAddr) -> u128 {
 
 fn span(network: &str) -> (u128, u128) {
     let (address, prefix) = network.split_once('/').unwrap_or((network, ""));
-    let address: IpAddr = address.parse().expect("bundled network is valid");
+    let address: IpAddr = address.parse().expect("network is valid");
     let bits = if address.is_ipv4() { 32 } else { 128 };
     let host_bits = bits - prefix.parse().unwrap_or(bits);
     let last = number(address) | u128::MAX.checked_shr(128 - host_bits).unwrap_or(0);
@@ -408,6 +422,7 @@ mod tests {
 
     #[test]
     fn identifies_crawlers_and_browsers() {
+        crate::load("data");
         let bot = identify(GOOGLEBOT);
         assert_eq!(
             (&bot["name"], &bot["version"]),
@@ -431,6 +446,7 @@ mod tests {
 
     #[test]
     fn every_instance_finds_its_crawler() {
+        crate::load("data");
         for crawler in CRAWLERS.iter() {
             for instance in &crawler.instances {
                 let (_, found) = find(instance).expect(instance);
@@ -441,6 +457,7 @@ mod tests {
 
     #[test]
     fn verifies_ips() {
+        crate::load("data");
         assert_eq!(verify(GOOGLEBOT, "66.249.66.1"), Ok(true));
         assert_eq!(verify(GOOGLEBOT, "::ffff:66.249.66.1"), Ok(true));
         assert_eq!(verify(GOOGLEBOT, "192.0.2.1"), Ok(false));
@@ -449,6 +466,7 @@ mod tests {
 
     #[test]
     fn writes_robots_txt() {
+        crate::load("data");
         let robots = robots_txt(&["ai-crawler"], "/").unwrap();
         assert!(robots.contains("User-agent: gptbot\n"));
         assert!(robots.ends_with("Disallow: /\n"));

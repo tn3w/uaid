@@ -138,12 +138,12 @@ impl Lines {
     pub fn new(
         label: impl Into<String>,
         dates: &'static [String],
-        series: &[(&str, &[Option<f64>])],
+        series: &[(&str, &[Option<f32>])],
     ) -> Option<Self> {
         let values = series
             .iter()
             .flat_map(|(_, points)| points.iter().flatten());
-        let highest = values.copied().reduce(f64::max)?;
+        let highest = values.copied().map(f64::from).reduce(f64::max)?;
         let top = STEPS.into_iter().map(|step| step * 4.0);
         let top = top
             .into_iter()
@@ -176,7 +176,7 @@ impl Lines {
         let lines = series.iter().filter_map(|(name, points)| {
             let points = points.iter().enumerate();
             let points: Vec<_> = points
-                .filter_map(|(index, value)| Some((index, (*value)?)))
+                .filter_map(|(index, value)| Some((index, f64::from((*value)?))))
                 .map(|(index, value)| {
                     (
                         format!("{:.1}", x(index)),

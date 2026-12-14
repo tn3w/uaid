@@ -8,7 +8,7 @@ regex, no dependencies, no network requests.
 pip install uaid
 ```
 
-Try it in the browser at [uaid.tn3w.dev](https://uaid.tn3w.dev): analyzer, a page per
+Try it in the browser at [ua.tn3w.dev](https://ua.tn3w.dev): analyzer, a page per
 crawler with robots.txt stats, and a free JSON API.
 
 ## Bot or not
@@ -271,12 +271,13 @@ with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/
 
 ## Website
 
-`site/` is [uaid.tn3w.dev](https://uaid.tn3w.dev) as one Rust program: the pages and the JSON
-API, with all data built in. `src/lib.rs` exposes its routes as an `axum::Router`, `src/main.rs` runs
-it on its own:
+`site/` is [ua.tn3w.dev](https://ua.tn3w.dev) as one Rust program: the pages and the JSON
+API. It reads the data from a directory and ends when the files there change, so that its supervisor
+starts it with the new ones. The same files are at
+[ua.tn3w.dev/downloads/](https://ua.tn3w.dev/downloads/). `--check <directory>` only tests them.
 
 ```sh
 cd site
 gh release download robots -D data -p crawler-info.json -p 'robots-*.json'
-cargo run --release                  # http://127.0.0.1:8000
+cargo run --release data             # http://127.0.0.1:8000
 ```

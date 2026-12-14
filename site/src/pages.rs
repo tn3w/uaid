@@ -10,7 +10,7 @@ use indexmap::{IndexMap, IndexSet};
 use serde_json::json;
 use std::{cmp::Reverse, collections::BTreeMap};
 
-const SITE: &str = "https://uaid.tn3w.dev";
+const SITE: &str = "https://ua.tn3w.dev";
 const SHOWN_NETWORKS: usize = 400;
 const SHOWN_TOKENS: usize = 40;
 
@@ -536,7 +536,7 @@ pub fn robots() -> String {
 
     let top = ranked.iter().filter_map(|(token, _)| {
         let points = CATALOG.history.agents.get(*token)?;
-        Some((token.as_str(), points.as_slice()))
+        Some((token.as_str(), &**points))
     });
     let top: Vec<_> = top.take(5).collect();
     let most_blocked = ranked.iter().take(25);
@@ -608,11 +608,7 @@ pub fn browsers() -> String {
     let chart = |field: Field| {
         let families = CATALOG.families(field).iter().take(40);
         let rows = families.map(|(name, family)| {
-            (
-                name.clone(),
-                family.samples.len(),
-                Some(family_path(field, name)),
-            )
+            (name.clone(), family.count, Some(family_path(field, name)))
         });
         Bars::counts(format!("Sample user agents per {}", field.label()), rows)
     };
@@ -653,11 +649,9 @@ pub fn family(field: Field, slug: &str) -> Option<String> {
     let mut families = CATALOG.families(field).iter();
     let (name, family) = families.find(|(name, _)| slugify(name) == slug)?;
 
-    let samples: IndexSet<_> = family.samples.iter().collect();
-    let mut samples: Vec<_> = samples.into_iter().collect();
-    samples.sort_by_key(|(version, _)| Reverse(version_numbers(version)));
-    let samples = samples.into_iter().take(25);
-    let samples = samples.map(|(version, sample)| (format!("{name} {version}"), *sample));
+    let samples = family.newest.iter();
+    let samples =
+        samples.map(|(version, sample)| (format!("{name} {version}"), sample.as_str()));
 
     let (other, other_label) = match field {
         Field::Browser => ("os", "Operating systems"),
@@ -693,19 +687,11 @@ pub fn family(field: Field, slug: &str) -> Option<String> {
         },
         name,
         kind: field.label(),
-        count: number(family.samples.len()),
+        count: number(family.count),
         tokens: tokens.map(|token| token.token()).collect(),
         samples: samples.collect(),
         charts: charts.collect(),
     }))
-}
-
-fn version_numbers(version: &str) -> Vec<u64> {
-    let numbers = version.split(|character: char| !character.is_ascii_digit());
-    numbers
-        .filter_map(|number| number.parse().ok())
-        .take(4)
-        .collect()
 }
 
 pub fn paths() -> Vec<String> {

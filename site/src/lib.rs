@@ -6,7 +6,7 @@ mod uaid;
 
 use axum::{
     Router,
-    extract::Path,
+    extract::{ConnectInfo, Path, Request},
     http::{
         HeaderValue, StatusCode, Uri,
         header::{CACHE_CONTROL, CONTENT_TYPE},
@@ -16,12 +16,52 @@ use axum::{
     routing::get,
 };
 use catalog::{CATALOG, Field};
-use std::sync::LazyLock;
+use std::{
+    fs,
+    net::SocketAddr,
+    path::{Path as FilePath, PathBuf},
+    sync::LazyLock,
+    time::{Duration, SystemTime},
+};
+use tokio::time::sleep;
 
+const CHECK_INTERVAL: Duration = Duration::from_secs(60);
 const CACHE: &str = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400";
-pub fn router() -> Router {
-    LazyLock::force(&CATALOG);
 
+pub fn load(directory: impl Into<PathBuf>) {
+    uaid::DIRECTORY.get_or_init(|| directory.into());
+    LazyLock::force(&CATALOG);
+    LazyLock::force(&uaid::RULES);
+    LazyLock::force(&uaid::BOUNDS);
+}
+
+pub async fn changed(directory: impl AsRef<FilePath>, loaded: SystemTime) {
+    while modified(&directory) == loaded {
+        sleep(CHECK_INTERVAL).await;
+    }
+}
+
+pub fn modified(directory: impl AsRef<FilePath>) -> SystemTime {
+    let metadata = fs::metadata(directory).expect("the data directory exists");
+    metadata.modified().expect("directories have a time")
+}
+
+pub async fn trust_local_proxy(
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    mut request: Request,
+) -> Request {
+    let address = request.headers().get("x-real-ip");
+    let address = address.and_then(|address| address.to_str().ok()?.parse().ok());
+    if let Some(address) = address
+        && peer.ip().is_loopback()
+    {
+        let visitor = SocketAddr::new(address, 0);
+        request.extensions_mut().insert(ConnectInfo(visitor));
+    }
+    request
+}
+
+pub fn router() -> Router {
     Router::new()
         .route("/", get(|| async { page(Some(pages::home())) }))
         .route(

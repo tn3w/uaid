@@ -3,6 +3,7 @@ use axum::{body::Body, http::Request};
 use std::net::SocketAddr;
 
 async fn content(path: &str) -> (StatusCode, String) {
+    load("data");
     let visitor = axum::extract::ConnectInfo(SocketAddr::from(([66, 249, 66, 1], 0)));
     let request = Request::get(path)
         .header("user-agent", "Googlebot/2.1")
@@ -56,4 +57,17 @@ async fn api_analyzes_the_visitor_or_the_query() {
 
     let (_, robots) = content("/api/robots?tag=ai-crawler&path=/private").await;
     assert!(robots.ends_with("Disallow: /private\n"));
+}
+
+#[tokio::test]
+async fn only_a_local_proxy_names_the_visitor() {
+    for (peer, expected) in [("127.0.0.1", "192.0.2.7"), ("192.0.2.1", "192.0.2.1")] {
+        let peer = ConnectInfo(SocketAddr::new(peer.parse().unwrap(), 0));
+        let request = Request::get("/api").header("x-real-ip", "192.0.2.7");
+        let request = request.body(Body::empty()).unwrap();
+        let request = trust_local_proxy(peer, request).await;
+        let visitor = request.extensions().get::<ConnectInfo<SocketAddr>>();
+        let address = visitor.map_or(peer.0.ip(), |visitor| visitor.0.ip());
+        assert_eq!(address.to_string(), expected);
+    }
 }
