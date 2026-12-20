@@ -20,6 +20,7 @@ async fn content(path: &str) -> (StatusCode, String) {
 
 #[tokio::test]
 async fn every_page_in_the_sitemap_exists() {
+    load("data");
     for path in pages::paths() {
         let (status, body) = content(&path).await;
         assert_eq!(status, StatusCode::OK, "{path}");
