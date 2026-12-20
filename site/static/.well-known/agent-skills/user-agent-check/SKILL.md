@@ -33,4 +33,6 @@ social-preview, advertising, academic, archiver, browser-automation.
 1,000 requests in 10 seconds, then status 429 for 10 seconds. For whole log files work offline with
 `pip install uaid`.
 
+If requests fail, https://status.tn3w.dev/api/status says whether the service is down.
+
 Full schema: https://ua.tn3w.dev/openapi.json

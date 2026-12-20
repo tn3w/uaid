@@ -23,4 +23,5 @@ whether a crawler is genuine.
 
 ## Optional
 
+- [Status](https://status.tn3w.dev/): uptime, response times and traffic, with an API and MCP server
 - [Source code](https://github.com/tn3w/uaid): Python package for offline use
