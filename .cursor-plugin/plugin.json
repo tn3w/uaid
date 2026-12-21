@@ -1,0 +1,24 @@
+{
+  "name": "user-agent-check",
+  "version": "1.0.0",
+  "description": "Browser, system, device or crawler behind any user agent, whether a crawler is genuine, and robots.txt rules",
+  "author": {
+    "name": "TN3W"
+  },
+  "homepage": "https://ua.tn3w.dev/",
+  "repository": "https://github.com/tn3w/uaid",
+  "license": "Apache-2.0",
+  "keywords": [
+    "user-agent",
+    "crawler",
+    "bot",
+    "robots-txt"
+  ],
+  "logo": "site/static/favicon.svg",
+  "skills": "site/static/.well-known/agent-skills",
+  "mcpServers": {
+    "ua": {
+      "url": "https://ua.tn3w.dev/mcp"
+    }
+  }
+}
