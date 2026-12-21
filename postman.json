@@ -1,0 +1,141 @@
+{
+  "item": [
+    {
+      "name": "User agents",
+      "description": "",
+      "item": [
+        {
+          "id": "989ef371-8670-4f66-a29f-de5ca9f143bf",
+          "name": "Analyze a user agent",
+          "request": {
+            "name": "Analyze a user agent",
+            "description": {
+              "content": "Without `ua` or `ip` the values of your own request are used.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "User agent, only the first 4,096 characters are analyzed",
+                    "type": "text/plain"
+                  },
+                  "key": "ua",
+                  "value": "Googlebot/2.1"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "IPv4 or IPv6 address to check against the networks of crawlers",
+                    "type": "text/plain"
+                  },
+                  "key": "ip",
+                  "value": "66.249.66.1"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "robots.txt",
+      "description": "",
+      "item": [
+        {
+          "id": "7758cd66-b7cf-4672-b6fb-a664de32a4d0",
+          "name": "Generate robots.txt rules",
+          "request": {
+            "name": "Generate robots.txt rules",
+            "description": {
+              "content": "One `User-agent` line per crawler of the chosen categories and one `Disallow` line.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "robots"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Category to block, can be repeated. Unknown ones are ignored.",
+                    "type": "text/plain"
+                  },
+                  "key": "tag",
+                  "value": "ai-crawler"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "Disallowed path, a single line",
+                    "type": "text/plain"
+                  },
+                  "key": "path",
+                  "value": "/"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/plain"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://ua.tn3w.dev"
+    }
+  ],
+  "info": {
+    "_postman_id": "16d539ab-b97a-42fc-8ecd-84f7a4a0ef5d",
+    "name": "User Agent and Bot Check",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "Free, without a key and open to every website (CORS). Nothing you send is logged. The data is renewed every day.\n\nAnyone can send any user agent. Only `verified` says whether a crawler is genuine.\n\n**Limit:** 1,000 requests in 10 seconds per address, above that 429 for 10 seconds. For more, use it offline: `pip install uaid`, or the [data files](https://ua.tn3w.dev/downloads/).\n\n**Status:** [uptime, response times and traffic](https://status.tn3w.dev/).\n\n**For agents:** MCP server at `https://ua.tn3w.dev/mcp`, instructions at [llms.txt](https://ua.tn3w.dev/llms.txt).\n\nContact Support:\n Name: TN3W",
+      "type": "text/plain"
+    }
+  }
+}
