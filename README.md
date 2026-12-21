@@ -1,5 +1,7 @@
 # uaid
 
+[![mcptry](https://mcptry.com/badge/dev.tn3w/ua)](https://mcptry.com/servers/dev.tn3w/ua)
+
 Identify bots, crawlers and browsers by user agent: name, version, engine, OS, device,
 brand and model, plus offline verification of crawler IPs. Plain substring matching, no
 regex, no dependencies, no network requests.
