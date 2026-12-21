@@ -10,6 +10,8 @@ whether a crawler is genuine.
 
 - [OpenAPI](https://ua.tn3w.dev/openapi.json): every request and the full schema of the answers
 - [Documentation](https://ua.tn3w.dev/docs): the same for people
+- [Postman collection](https://www.postman.com/tn3w-dev/tn3w/collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e):
+  every request, ready to run
 - [MCP server](https://ua.tn3w.dev/mcp): streamable HTTP, no login, tools `analyze_user_agent` and
   `generate_robots_txt`
 - [Instructions for agents](https://ua.tn3w.dev/.well-known/agent-skills/user-agent-check/SKILL.md):
