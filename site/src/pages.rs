@@ -713,13 +713,14 @@ pub fn paths() -> Vec<String> {
 
 pub fn sitemap() -> String {
     let date = &CRAWLER_IPS.date;
-    let urls: String = [paths(), vec!["/docs".into()]]
-        .concat()
-        .iter()
-        .map(|path| {
-            format!("<url><loc>{SITE}{path}</loc><lastmod>{date}</lastmod></url>")
-        })
-        .collect();
+    let urls: String = [
+        paths(),
+        vec!["/docs".into(), "/privacy".into(), "/terms".into()],
+    ]
+    .concat()
+    .iter()
+    .map(|path| format!("<url><loc>{SITE}{path}</loc><lastmod>{date}</lastmod></url>"))
+    .collect();
     format!(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
          <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">{urls}</urlset>\n"

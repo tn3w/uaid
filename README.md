@@ -15,6 +15,15 @@ crawler with robots.txt stats, and a free JSON API.
 
 Every request of the API, also as [postman.json](postman.json) to import.
 
+Agents can use the free MCP server `https://ua.tn3w.dev/mcp`, no login:
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=ua&config=eyJ1cmwiOiJodHRwczovL3VhLnRuM3cuZGV2L21jcCJ9)
+[![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_MCP_server-0098FF)](https://vscode.dev/redirect/mcp/install?name=ua&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fua.tn3w.dev%2Fmcp%22%7D)
+
+```sh
+claude mcp add --transport http ua https://ua.tn3w.dev/mcp
+```
+
 ## Bot or not
 
 ```python

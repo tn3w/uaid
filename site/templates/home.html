@@ -51,13 +51,73 @@ robots.txt. <a href="/robots/">Full report</a></p>
 </div>
 </form>
 <pre id="robots-output" hidden></pre>
-<h2>API</h2>
-<pre><code>curl 'https://ua.tn3w.dev/api?ua=Googlebot/2.1&amp;ip=66.249.66.1'
-curl 'https://ua.tn3w.dev/api/robots?tag=ai-crawler&amp;path=/'</code></pre>
+<h2 id="api">API</h2>
 <p class="note">JSON, CORS, no key; without <code>ua</code> or <code>ip</code> your own
-request is used.
-<a href="https://www.postman.com/tn3w-dev/tn3w/collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e">Run in Postman</a> or read the <a href="/docs">documentation</a>. Offline in Python: <code>pip install uaid</code>
+request is used.</p>
+<details name="example" open><summary>curl</summary>
+<pre><code>curl 'https://ua.tn3w.dev/api?ua=Googlebot/2.1&amp;ip=66.249.66.1'</code></pre></details>
+<details name="example"><summary>Python</summary>
+<pre><code>import requests
+
+query = {"ua": "Googlebot/2.1", "ip": "66.249.66.1"}
+answer = requests.get("https://ua.tn3w.dev/api", params=query).json()
+print(answer["name"], answer["networks"])</code></pre></details>
+<details name="example"><summary>JavaScript</summary>
+<pre><code>const query = new URLSearchParams({ ua: "Googlebot/2.1", ip: "66.249.66.1" });
+const response = await fetch(`https://ua.tn3w.dev/api?${query}`);
+const answer = await response.json();
+console.log(answer.name, answer.networks);</code></pre></details>
+<details name="example"><summary>Go</summary>
+<pre><code>package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
+)
+
+func main() {
+	response, err := http.Get("https://ua.tn3w.dev/api?ua=Googlebot/2.1&amp;ip=66.249.66.1")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer response.Body.Close()
+
+	var answer struct {
+		Name     string
+		Networks []string
+	}
+	if err := json.NewDecoder(response.Body).Decode(&amp;answer); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(answer.Name, answer.Networks)
+}</code></pre></details>
+<details open><summary>Answer</summary>
+<pre><code>{
+  "user_agent": "Googlebot/2.1",
+  "bot": true,
+  "signals": ["database", "no-comment", "bot"],
+  "name": "Googlebot",
+  "version": "2.1",
+  "description": "Google's main web crawling bot for search indexing",
+  "tags": ["search-engine"],
+  "url": "http://www.google.com/bot.html",
+  "ip": "66.249.66.1",
+  "networks": [".googlebot.com", "https://developers.google.com/…/common-crawlers.json"],
+  …
+}</code></pre></details>
+<p class="note">Read the <a href="/docs">documentation</a> or
+<a href="https://www.postman.com/tn3w-dev/tn3w/collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e">run
+it in Postman</a>. Also <code>curl 'https://ua.tn3w.dev/api/robots?tag=ai-crawler&amp;path=/'</code>
+for a robots.txt. Offline in Python: <code>pip install uaid</code>
 (<a href="https://github.com/tn3w/uaid">GitHub</a>).</p>
+<h2 id="mcp">MCP server for agents</h2>
+<p class="note">Two reading tools, no login.
+<a href="https://cursor.com/en/install-mcp?name=ua&amp;config=eyJ1cmwiOiJodHRwczovL3VhLnRuM3cuZGV2L21jcCJ9">Add to Cursor</a>,
+<a href="https://vscode.dev/redirect/mcp/install?name=ua&amp;config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fua.tn3w.dev%2Fmcp%22%7D">add to VS Code</a>
+or add it to Claude Code:</p>
+<pre><code>claude mcp add --transport http ua https://ua.tn3w.dev/mcp</code></pre>
 <h2>What is a user agent?</h2>
 <p class="note">The <code>User-Agent</code> header names the software behind a request.
 Anyone can send any value, so a request claiming to be Googlebot is only Googlebot if its

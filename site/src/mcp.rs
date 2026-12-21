@@ -56,7 +56,13 @@ impl Tools {
     #[tool(
         description = "Identify the browser, operating system, device or crawler behind \
             a user agent. With an IP address also whether it belongs to that crawler",
-        annotations(title = "Analyze a user agent", read_only_hint = true)
+        annotations(
+            title = "Analyze a user agent",
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
     )]
     fn analyze_user_agent(
         &self,
@@ -68,7 +74,13 @@ impl Tools {
 
     #[tool(
         description = "Write robots.txt rules that block whole categories of crawlers",
-        annotations(title = "Generate robots.txt", read_only_hint = true)
+        annotations(
+            title = "Generate robots.txt",
+            read_only_hint = true,
+            destructive_hint = false,
+            idempotent_hint = true,
+            open_world_hint = false
+        )
     )]
     fn generate_robots_txt(
         &self,
