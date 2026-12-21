@@ -3,7 +3,7 @@
   "info": {
     "title": "uaid user agent API",
     "summary": "Browser, system, device or crawler behind any user agent, and whether an IP address really belongs to that crawler",
-    "description": "Free, without a key and open to every website (CORS). Nothing you send is logged. The data is renewed every day.\n\nAnyone can send any user agent. Only `verified` says whether a crawler is genuine.\n\n**Limit:** 1,000 requests in 10 seconds per address, above that 429 for 10 seconds. For more, use it offline: `pip install uaid`, or the [data files](https://ua.tn3w.dev/downloads/).\n\n**Status:** [uptime, response times and traffic](https://status.tn3w.dev/).\n\n**For agents:** MCP server at `https://ua.tn3w.dev/mcp`, instructions at [llms.txt](https://ua.tn3w.dev/llms.txt).",
+    "description": "Free, without a key and open to every website (CORS). Nothing you send is logged. The data is renewed every day.\n\nAnyone can send any user agent. Only `verified` says whether a crawler is genuine.\n\n**Limit:** 1,000 requests in 10 seconds per address, above that 429 for 10 seconds. For more, use it offline: `pip install uaid`, or the [data files](https://ua.tn3w.dev/downloads/).\n\n**Status:** [uptime, response times and traffic](https://status.tn3w.dev/).\n\n**Postman:** [every request, ready to run](https://www.postman.com/tn3w-dev/tn3w/collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e).\n\n**For agents:** MCP server at `https://ua.tn3w.dev/mcp`, instructions at [llms.txt](https://ua.tn3w.dev/llms.txt).",
     "version": "1.0.0",
     "contact": {
       "name": "TN3W",

@@ -11,11 +11,9 @@ pip install uaid
 Try it in the browser at [ua.tn3w.dev](https://ua.tn3w.dev): analyzer, a page per
 crawler with robots.txt stats, and a free JSON API.
 
-To try every request of the API in [Postman](https://www.postman.com/), choose Import and paste:
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e%26entityType%3Dcollection%26workspaceId%3D61ef819d-90b0-44c4-b83b-412733065f77)
 
-```
-https://raw.githubusercontent.com/tn3w/uaid/main/postman.json
-```
+Every request of the API, also as [postman.json](postman.json) to import.
 
 ## Bot or not
 
