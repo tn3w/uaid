@@ -63,6 +63,7 @@ pub fn router() -> Router {
         )
         .route("/os/{slug}/", get(|slug| family(Field::Os, slug)))
         .route("/sitemap.xml", get(sitemap))
+        .route("/api/robots", get(api::robots))
         .merge(slash_redirects())
         .layer(map_response(add_cache))
         .merge(api::router())

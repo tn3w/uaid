@@ -15,7 +15,6 @@ type Parameters = Query<Vec<(String, String)>>;
 pub fn router() -> Router {
     Router::new()
         .route("/api", get(api))
-        .route("/api/robots", get(robots))
         .layer(map_response(never_cache))
 }
 
@@ -76,7 +75,7 @@ async fn api(
     Json(describe(user_agent, ip.trim()))
 }
 
-async fn robots(Query(query): Parameters) -> Response {
+pub async fn robots(Query(query): Parameters) -> Response {
     let tags: Vec<&str> = query
         .iter()
         .filter(|(key, _)| key == "tag")
