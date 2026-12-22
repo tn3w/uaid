@@ -304,6 +304,21 @@ th {
   font-weight: 400;
 }
 
+#result {
+  min-height: 17rem;
+}
+
+@media (max-width: 40rem) {
+  #result {
+    min-height: 30rem;
+  }
+}
+
+.crawlers {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500rem;
+}
+
 .crawlers li {
   padding: 0.35rem 0;
 }
