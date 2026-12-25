@@ -1,6 +1,7 @@
 mod api;
 mod catalog;
 mod charts;
+mod markdown;
 mod mcp;
 mod pages;
 mod uaid;
@@ -12,7 +13,7 @@ use axum::{
         HeaderValue, StatusCode, Uri,
         header::{CACHE_CONTROL, CONTENT_TYPE},
     },
-    middleware::map_response,
+    middleware::{from_fn, map_response},
     response::{Html, IntoResponse, Redirect, Response},
     routing::get,
 };
@@ -66,6 +67,7 @@ pub fn router() -> Router {
         .route("/api/robots", get(api::robots))
         .merge(slash_redirects())
         .layer(map_response(add_cache))
+        .layer(from_fn(markdown::answer))
         .merge(api::router())
         .route_service("/mcp", mcp::service())
 }

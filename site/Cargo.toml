@@ -10,6 +10,7 @@ askama = { version = "0.16", default-features = false, features = ["derive", "st
 axum = { version = "0.8", default-features = false, features = [
     "http1", "json", "query", "tokio",
 ] }
+htmd = "0.8"
 indexmap = { version = "2", features = ["serde"] }
 memory-serve = { version = "2", features = ["force-embed"] }
 rmcp = { version = "3", default-features = false, features = [

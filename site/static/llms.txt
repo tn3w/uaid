@@ -6,6 +6,8 @@
 `GET https://ua.tn3w.dev/api?ua=Googlebot/2.1&ip=66.249.66.1` answers as JSON. Only `verified` says
 whether a crawler is genuine.
 
+Every page is markdown with `Accept: text/markdown`, such as `https://ua.tn3w.dev/crawlers/googlebot/`.
+
 ## API
 
 - [OpenAPI](https://ua.tn3w.dev/openapi.json): every request and the full schema of the answers

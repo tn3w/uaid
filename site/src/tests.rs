@@ -72,3 +72,33 @@ async fn only_a_local_proxy_names_the_visitor() {
         assert_eq!(address.to_string(), expected);
     }
 }
+
+#[tokio::test]
+async fn pages_are_markdown_if_asked_for() {
+    load("data");
+    for path in [
+        "/",
+        "/crawlers/",
+        "/crawlers/googlebot/",
+        "/tags/ai-crawler/",
+        "/robots/",
+    ] {
+        let request = Request::get(path).header("accept", "text/markdown, text/html");
+        let request = request.body(Body::empty()).unwrap();
+        let response = tower::ServiceExt::oneshot(router(), request).await.unwrap();
+        assert_eq!(response.headers()["vary"], "Accept");
+        assert_eq!(
+            response.headers()["content-type"],
+            "text/markdown; charset=utf-8"
+        );
+        let body = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        let body = String::from_utf8(body.into()).unwrap();
+        assert!(
+            body.starts_with("# ") || body.contains("\n# "),
+            "{path}: {body}"
+        );
+        assert!(!body.contains("</") && !body.contains("](/"), "{path}");
+    }
+}

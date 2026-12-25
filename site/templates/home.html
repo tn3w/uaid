@@ -33,7 +33,7 @@ robots.txt. <a href="/robots/">Full report</a></p>
 <h2>Categories</h2>
 <ul class="tags">
 {%- for (tag, count) in tags -%}
-<li><a href="/tags/{{ tag.id }}/">{{ tag.title }}<span>{{ count }}</span></a></li>
+<li><a href="/tags/{{ tag.id }}/">{{ tag.title }} <span>{{ count }}</span></a></li>
 {%- endfor -%}
 </ul>
 <p class="note"><a href="/crawlers/">All {{ crawlers }} crawlers</a> ·
