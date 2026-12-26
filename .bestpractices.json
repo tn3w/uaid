@@ -229,8 +229,6 @@
   "test_statement_coverage90_justification": "Statement and branch coverage of the Python package is 100%, and CI fails below that: https://github.com/tn3w/uaid/blob/main/pyproject.toml. The tests of the Rust website reach 96% of its lines (December 2026).",
   "test_branch_coverage80_status": "Met",
   "test_branch_coverage80_justification": "Branch coverage of the Python package is 100%, and CI fails below that: https://github.com/tn3w/uaid/blob/main/pyproject.toml",
-  "hardened_site_status": "Met",
-  "hardened_site_justification": "https://ua.tn3w.dev, https://github.com/tn3w/uaid and https://pypi.org/project/uaid/ send Strict-Transport-Security, Content-Security-Policy and X-Content-Type-Options, and none of them can be framed.",
   "hardening_status": "Met",
   "hardening_justification": "Memory-safe languages only, and the Rust code forbids unsafe: https://github.com/tn3w/uaid/blob/main/site/Cargo.toml",
   "security_review_status": "Unmet",
