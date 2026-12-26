@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use aho_corasick::AhoCorasick;
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};

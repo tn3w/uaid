@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 const fields = [
   ['Browser', 'browser', 'browser_version'], ['Engine', 'engine', 'engine_version'],
   ['OS', 'os', 'os_version'], ['Device', 'device'], ['Brand', 'brand', 'model'],

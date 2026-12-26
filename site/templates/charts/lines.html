@@ -1,3 +1,5 @@
+{# Copyright the uaid contributors
+   SPDX-License-Identifier: Apache-2.0 -#}
 <svg class="chart" viewBox="0 0 640 220" role="img" aria-label="{{ label }}">
 {%- for (line, text, value) in grid -%}
 <line class="grid" x1="48" x2="640" y1="{{ line }}" y2="{{ line }}"/><text class="axis" x="42" y="{{ text }}" text-anchor="end">{{ value }}</text>

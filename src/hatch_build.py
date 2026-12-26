@@ -1,3 +1,6 @@
+# Copyright the uaid contributors
+# SPDX-License-Identifier: Apache-2.0
+
 import json
 from collections import Counter, defaultdict
 from ipaddress import ip_network

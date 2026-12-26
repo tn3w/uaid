@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use askama::Template;
 use std::collections::BTreeSet;
 

@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use crate::{
     catalog::{
         CATALOG, Entry, Field, Restrictions, Robots, TAGS, Tag, hostname, slugify,
