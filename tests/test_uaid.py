@@ -11,7 +11,7 @@ import pytest
 import uaid
 
 ROOT = Path(__file__).parent
-CRAWLERS = json.loads((ROOT.parent / "crawlers.json").read_text())
+CRAWLERS = json.loads((ROOT.parent / "data" / "crawlers.json").read_text())
 INSTANCES = [agent for crawler in CRAWLERS for agent in crawler["instances"]]
 FIELDS = ("description", "tags", "url", "rdns", "ranges")
 TAGS = set(

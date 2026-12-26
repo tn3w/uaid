@@ -14,7 +14,7 @@ HEADERS = {"User-Agent": "uaid-crawler-info/1.0 (+https://github.com/tn3w/uaid)"
 BOOTSTRAP = "https://data.iana.org/rdap/dns.json"
 SECOND_LEVELS = {"ac", "co", "com", "net", "org"}
 
-CRAWLERS = json.loads(Path("crawlers.json").read_text())
+CRAWLERS = json.loads(Path("data/crawlers.json").read_text())
 
 
 def parts(rule):

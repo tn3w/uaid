@@ -70,15 +70,15 @@ def build_networks(path):
 
 class CustomBuildHook(BuildHookInterface):
     def initialize(self, version, build_data):
-        crawlers = json.loads(Path(self.root, "crawlers.json").read_text())
+        crawlers = json.loads(Path(self.root, "data/crawlers.json").read_text())
         rules = sorted(build_rules(crawlers), key=rule_length, reverse=True)
-        browsers = json.loads(Path(self.root, "browsers.json").read_text())
+        browsers = json.loads(Path(self.root, "data/browsers.json").read_text())
         browser_rules, browser_index = build_browsers(browsers)
         data = {
             "index": build_index(rules),
             "rules": rules,
             "crawlers": list(map(build_info, crawlers)),
-            "networks": build_networks(Path(self.root, "crawler-ips.json")),
+            "networks": build_networks(Path(self.root, "data/crawler-ips.json")),
             "browsers": browser_rules,
             "browser_index": browser_index,
         }

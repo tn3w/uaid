@@ -1,6 +1,9 @@
 # uaid
 
+[![CI](https://github.com/tn3w/uaid/actions/workflows/ci.yml/badge.svg)](https://github.com/tn3w/uaid/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18758/badge)](https://www.bestpractices.dev/projects/18758)
 [![mcptry](https://mcptry.com/badge/dev.tn3w/ua)](https://mcptry.com/servers/dev.tn3w/ua)
+[![M8ven Score](https://m8ven.ai/badge/mcp/tn3w/uaid)](https://m8ven.ai/mcp/tn3w/uaid?s=readme)
 
 Identify bots, crawlers and browsers by user agent: name, version, engine, OS, device,
 brand and model, plus offline verification of crawler IPs. Plain substring matching, no
@@ -13,9 +16,12 @@ pip install uaid
 Try it in the browser at [ua.tn3w.dev](https://ua.tn3w.dev): analyzer, a page per
 crawler with robots.txt stats, and a free JSON API.
 
+[Changes](.github/CHANGELOG.md) · [Contributing](.github/CONTRIBUTING.md) ·
+[Security](.github/SECURITY.md) · [Report a bug](https://github.com/tn3w/uaid/issues)
+
 [![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e%26entityType%3Dcollection%26workspaceId%3D61ef819d-90b0-44c4-b83b-412733065f77)
 
-Every request of the API, also as [postman.json](postman.json) to import.
+Every request of the API, also as [postman.json](site/postman.json) to import.
 
 Agents can use the free MCP server `https://ua.tn3w.dev/mcp`, no login:
 
@@ -246,19 +252,18 @@ and user agents are cut at 4096 characters.
 
 ## Data
 
-`crawlers.json` is the source database. Each `match` rule is tested against the lowercased
+`data/crawlers.json` is the source database. Each `match` rule is tested against the lowercased
 user agent: a string must be contained, a leading `^` anchors it to the start, a nested
-list requires all parts. `browsers.json` lists per field ordered `[token, name]` rules; the
+list requires all parts. `data/browsers.json` lists per field ordered `[token, name]` rules; the
 first token contained in the lowercased user agent wins, and its version is read right
-after the token unless the rule fixes it as a third value. `crawler-ips.json` holds the
+after the token unless the rule fixes it as a third value. `data/crawler-ips.json` holds the
 networks behind every `rdns` suffix and `ranges` URL. The wheel ships all three as one
 compact, pre-indexed `rules.json` generated at build time, without network access.
 
 `tests/gold.json` is a gold set of user agents labeled by Claude Haiku that the tests hold
 `identify` to, field by field.
 
-A daily workflow refreshes `crawler-ips.json` in the repository and publishes it, along
-with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/tag/robots):
+A daily workflow refreshes `crawler-ips.json` and publishes it, along with more data, to the [`robots` release](https://github.com/tn3w/uaid/releases/tag/robots):
 
 - `crawler-ips.json`: `rdns` networks come from every IPv4 PTR record in the
   [iplore rDNS database](https://github.com/tn3w/iplore). Records ending in a suffix are
@@ -296,3 +301,7 @@ cd site
 gh release download robots -D data -p crawler-info.json -p 'robots-*.json'
 cargo run --release data             # http://127.0.0.1:8000
 ```
+
+## License
+
+[Apache-2.0](LICENSE)

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   GH_TOKEN: ${{ github.token }}
@@ -14,30 +14,54 @@ env:
 jobs:
   robots:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: gh release download robots -p robots-history.json
       - run: curl -fsSL --retry 5 --retry-all-errors -o top.zip https://tranco-list.eu/top-1m.csv.zip
       - run: unzip -p top.zip | python3 .github/robots.py
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: robots-*.json
       - run: gh release upload robots robots-*.json --clobber
 
   crawler-ips:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: gh release download -R tn3w/iplore -p rdns-v4.rdns
-      - run: uv run --no-project --with dnspython python .github/crawler_ips.py rdns-v4.rdns
-      - run: gh release upload robots crawler-ips.json --clobber
+      - run: uv run --locked --only-group data python .github/crawler_ips.py rdns-v4.rdns
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: data/crawler-ips.json
+      - run: gh release upload robots data/crawler-ips.json --clobber
 
   crawler-info:
     needs: robots
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: gh release download robots -p robots-today.json
       - run: >-
@@ -45,6 +69,9 @@ jobs:
           https://ip.tn3w.dev/downloads/crawlers.json
           || echo '{}' > observed.json
       - run: >-
-          uv run --no-project --with dnspython
+          uv run --locked --only-group data
           python .github/crawler_info.py observed.json robots-today.json
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: crawler-info.json
       - run: gh release upload robots crawler-info.json --clobber

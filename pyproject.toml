@@ -1,6 +1,6 @@
 [project]
 name = "uaid"
-version = "2.2.0"
+version = "2.3.0"
 description = "Identify bots, crawlers and browsers by user agent and verify crawler IPs offline"
 readme = "README.md"
 license = "Apache-2.0"
@@ -45,25 +45,29 @@ classifiers = [
 ]
 
 [project.urls]
+Homepage = "https://ua.tn3w.dev"
 Repository = "https://github.com/tn3w/uaid"
+Changelog = "https://github.com/tn3w/uaid/blob/main/.github/CHANGELOG.md"
 
 [dependency-groups]
-dev = ["pytest", "pytest-cov"]
+dev = ["pytest", "pytest-cov", "ruff"]
+data = ["dnspython"]
+fuzz = ["atheris; python_version == '3.13'"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.hooks.custom]
-path = "hatch_build.py"
+path = "src/hatch_build.py"
 
 [tool.uv]
 cache-keys = [
     { file = "pyproject.toml" },
-    { file = "crawlers.json" },
-    { file = "crawler-ips.json" },
-    { file = "browsers.json" },
-    { file = "hatch_build.py" },
+    { file = "data/crawlers.json" },
+    { file = "data/crawler-ips.json" },
+    { file = "data/browsers.json" },
+    { file = "src/hatch_build.py" },
 ]
 
 [tool.pytest.ini_options]
