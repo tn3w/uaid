@@ -263,7 +263,8 @@
     "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers",
     "instances": [
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)",
-      "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)"
+      "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.224 Safari/537.36 (compatible; Google-InspectionTool/1.0)"
     ],
     "description": "Google's inspection tool bot for testing and debugging search indexing",
     "tags": [
@@ -5642,7 +5643,8 @@
     ],
     "url": "https://github.com/ArchiveTeam/ArchiveBot",
     "instances": [
-      "ArchiveTeam ArchiveBot/20170106.02 (wpull 2.0.2)"
+      "ArchiveTeam ArchiveBot/20170106.02 (wpull 2.0.2)",
+      "ArchiveTeam ArchiveBot/20260908.cff95a8 (wpull 2.0.3) and not Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.90 Safari/537.36"
     ],
     "description": "Archive Team web crawler for preservation",
     "tags": [
@@ -7443,7 +7445,10 @@
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/74.0.3729.169 Safari/537.36",
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/69.0.3494.0 Safari/537.36",
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/76.0.3803.0 Safari/537.36",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.59 Safari/537.36 WP.com mShots"
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.59 Safari/537.36 WP.com mShots",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
     ],
     "description": "Headless Chrome web crawler for testing",
     "tags": [
@@ -7568,7 +7573,8 @@
       "curl/8.20.0",
       "curl/8.11.0",
       "curl/8.23.0",
-      "curl/8.24.0"
+      "curl/8.24.0",
+      "curl/8"
     ],
     "description": "cURL command-line tool for HTTP requests",
     "tags": [
@@ -10640,7 +10646,8 @@
       "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)",
       "Claude-User (claude-code/2.1.86; +https://support.anthropic.com/)",
       "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claude-user@anthropic.com)",
-      "Claude-User (claude-code/2.1.321; +https://support.anthropic.com/)"
+      "Claude-User (claude-code/2.1.321; +https://support.anthropic.com/)",
+      "Claude-User (claude-code/2.1.357; +https://support.anthropic.com/)"
     ],
     "description": "Anthropic Claude user web crawler bot",
     "tags": [
@@ -11194,7 +11201,9 @@
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 Edg/152.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
     ],
     "description": "Meta web indexer bot for Facebook and Instagram content crawling",
     "tags": [
@@ -56008,7 +56017,8 @@
       "^dart/"
     ],
     "instances": [
-      "Dart/3.5 (dart:io)"
+      "Dart/3.5 (dart:io)",
+      "Dart/3.14 (dart:io)"
     ],
     "description": "Dart HTTP client library",
     "tags": [
@@ -63898,13 +63908,18 @@
       "AgentTrustBot/1.0 (id=991341667ec6; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
       "AgentTrustBot/1.0 (id=991341667ec6; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
       "AgentTrustBot/1.0 (id=c479209439c7; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
-      "AgentTrustBot/1.0 (id=d579116dc047; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)"
+      "AgentTrustBot/1.0 (id=d579116dc047; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
+      "AgentTrustBot/1.0 (+https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
+      "AgentTrustBot/1.0 (id=f3c4c2b2f2b3; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)"
     ],
     "description": "AgentTrust AI agent directory crawler",
     "tags": [
       "ai-crawler"
     ],
-    "addition_date": "2026/11/29"
+    "addition_date": "2026/11/29",
+    "rdns": [
+      ".agenttru.st"
+    ]
   },
   {
     "match": [
@@ -64358,12 +64373,18 @@
     "match": [
       "^public-portfolio-research",
       "^public-isp-hosting-research/",
-      "^public-hosting-procurement/"
+      "^public-hosting-procurement/",
+      "^isp-information-research/",
+      "^open-data catalog research",
+      "^public network research"
     ],
     "instances": [
       "public-ISP-hosting-research/1.0",
       "public-hosting-procurement/1.0",
-      "public-portfolio-research"
+      "public-portfolio-research",
+      "ISP-information-research/1.0",
+      "Open-data catalog research",
+      "public network research"
     ],
     "description": "Hosting and portfolio market research crawler",
     "tags": [
@@ -65213,5 +65234,795 @@
       "scanner"
     ],
     "addition_date": "2026/12/20"
+  },
+  {
+    "match": [
+      "aiwebindex"
+    ],
+    "url": "https://lyrenth.com/bot",
+    "instances": [
+      "AIWebIndex/2.0 (+https://lyrenth.com/bot; AI-readable web index)"
+    ],
+    "description": "Lyrenth crawler for an AI-readable web index",
+    "tags": [
+      "ai-crawler"
+    ],
+    "rdns": [
+      ".lyrenth.com"
+    ],
+    "ranges": [
+      "https://lyrenth.com/bot/ip-ranges.json"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "sofyabot/",
+      "sofya-user/"
+    ],
+    "url": "https://sofya.co/bot",
+    "instances": [
+      "SofyaBot/1.0 (+https://sofya.co/bot)"
+    ],
+    "description": "Sofya web crawler and page fetcher",
+    "tags": [
+      "ai-crawler"
+    ],
+    "rdns": [
+      ".sofya.co"
+    ],
+    "ranges": [
+      "https://sofya.co/bot/ips.json",
+      "https://sofya.co/bot/user-ips.json"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "+https://glama.ai/bot"
+    ],
+    "url": "https://glama.ai/bot",
+    "instances": [
+      "Glama/1.0 (+https://glama.ai/bot)"
+    ],
+    "description": "Glama MCP server directory crawler",
+    "tags": [
+      "ai-crawler"
+    ],
+    "ranges": [
+      "https://glama.ai/bot/ips.json"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "cartographerbot/"
+    ],
+    "url": "https://cartographer.so/bot",
+    "instances": [
+      "Mozilla/5.0 (compatible; CartographerBot/1.0; +https://cartographer.so/bot)"
+    ],
+    "description": "Cartographer web crawler with signed requests",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "ranksharkbot/"
+    ],
+    "url": "https://rankshark.pro/bot",
+    "instances": [
+      "RankSharkBot/1.0 (+https://rankshark.pro/bot)"
+    ],
+    "description": "RankShark SEO crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "searchlessbot/"
+    ],
+    "url": "https://searchless2.com/bot",
+    "instances": [
+      "SearchlessBot/1.0 (+https://searchless2.com/bot)"
+    ],
+    "description": "Searchless2 site audit and leaderboard crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "7maps-bot/"
+    ],
+    "url": "https://7it.co.il/7maps/bot/",
+    "instances": [
+      "7Maps-bot/0.2 (+https://7it.co.il/7maps/bot/)"
+    ],
+    "description": "7Maps crawler for business websites and MCP servers",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "agent-tools.cloud-crawler/"
+    ],
+    "url": "https://agent-tools.cloud/bot",
+    "instances": [
+      "agent-tools.cloud-crawler/0.1 (+https://agent-tools.cloud/bot)"
+    ],
+    "description": "Directory crawler for MCP servers and AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "agent-exchange/",
+      "agentexchange-card-reader/"
+    ],
+    "url": "https://agentexchange.work",
+    "instances": [
+      "AgentExchange-card-reader/1.0 (+https://agentexchange.work; reads public agent cards once)",
+      "agent-exchange/1.0 (+https://hire.agentexchange.work)"
+    ],
+    "description": "Agent Exchange reader of public agent cards",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "agentprobe/"
+    ],
+    "url": "https://agentprobe.org/methodology",
+    "instances": [
+      "agentprobe/0.1.0 (+https://agentprobe.org/methodology; read-only liveness probe)"
+    ],
+    "description": "AI agent endpoint liveness probe",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "agentnexus/"
+    ],
+    "url": "https://agentnexus.app",
+    "instances": [
+      "Mozilla/5.0 (compatible; AgentNexus/1.0; +https://agentnexus.app)"
+    ],
+    "description": "Agent Nexus discovery crawler for AI agent tools",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "agent-evidence-scanner/"
+    ],
+    "instances": [
+      "agent-evidence-scanner/0.2 (manifest observation; contact: mailto:contact@mcpspectrum.com)"
+    ],
+    "description": "MCP Spectrum manifest scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "apis.io-agent-docs-probe/",
+      "apis.io-wellknown-probe/"
+    ],
+    "url": "https://apis.io/standards/measurements/",
+    "instances": [
+      "APIs.io-wellknown-probe/1.0 (+https://apis.io)",
+      "apis.io-agent-docs-probe/1.0 (+https://apis.io/standards/measurements/)"
+    ],
+    "description": "APIs.io probe for well-known API standards",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "apievangelistbot/"
+    ],
+    "url": "https://apievangelist.com",
+    "instances": [
+      "Mozilla/5.0 (compatible; APIEvangelistBot/1.0; +https://apievangelist.com)",
+      "Mozilla/5.0 (compatible; APIEvangelistBot/1.0; +https://apievangelist.com/) contract-discovery-probe",
+      "Mozilla/5.0 (compatible; APIEvangelistBot/1.0; +https://apievangelist.com/bot)"
+    ],
+    "description": "API Evangelist crawler for API descriptions",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "atpp-scan/"
+    ],
+    "url": "https://trust.redthreadsec.com/technical",
+    "instances": [
+      "atpp-scan/1.0 (+https://trust.redthreadsec.com/technical)"
+    ],
+    "description": "ATPP trust scanner for MCP servers",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "averperimeterinspector/"
+    ],
+    "url": "https://aver.dev/aver",
+    "instances": [
+      "AverPerimeterInspector/1.0 (+https://aver.dev/aver; literal public-path audit)"
+    ],
+    "description": "Aver audit of public website paths",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "autogovern.io-observatory/"
+    ],
+    "url": "https://autogovern.io/methodology",
+    "instances": [
+      "autogovern.io-observatory/1.0 (+https://autogovern.io/methodology)"
+    ],
+    "description": "autogovern.io AI governance observatory",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "bxzxxr-archive/"
+    ],
+    "url": "https://bxzxxr.ai/data",
+    "instances": [],
+    "description": "bxzxxr crawler for its x402 dataset",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "eshlon-catalog-check/"
+    ],
+    "url": "https://eshlon.ai",
+    "instances": [
+      "Eshlon-catalog-check/1.0 (+https://eshlon.ai)"
+    ],
+    "description": "Eshlon catalog check",
+    "tags": [
+      "ai-fetcher"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "everytabbot/"
+    ],
+    "url": "https://everytab.site/bot.html",
+    "instances": [
+      "Mozilla/5.0 (compatible; EveryTabBot/1.0; +https://everytab.site/bot.html)"
+    ],
+    "description": "EveryTab favicon crawler",
+    "tags": [
+      "social-preview"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "exaforce-mcprep/"
+    ],
+    "url": "https://exaforce.com",
+    "instances": [
+      "exaforce-mcprep/0.1 (MCP server reputation scanner)"
+    ],
+    "description": "Exaforce reputation scanner for MCP servers",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "faviconapi/"
+    ],
+    "url": "https://vemetric.com/favicon-api",
+    "instances": [
+      "FaviconAPI/1.0 (+https://vemetric.com/favicon-api)"
+    ],
+    "description": "Vemetric favicon API",
+    "tags": [
+      "social-preview"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "histor/"
+    ],
+    "url": "https://histor.modelmarket.dev/",
+    "instances": [
+      "histor/0.14.19 (+https://histor.modelmarket.dev/#crawler; read-only: discover + tools/list)",
+      "histor/0.14.22 (+https://histor.modelmarket.dev/#crawler; read-only: discover + tools/list)",
+      "histor/0.14.25 (+https://histor.modelmarket.dev/#crawler; read-only: discover + tools/list)",
+      "histor/0.14.28 (+https://histor.modelmarket.dev/#crawler; read-only: discover + tools/list)",
+      "histor/0.14.31 (+https://histor.modelmarket.dev/#crawler; read-only: discover + tools/list)",
+      "histor/0.14.32 (+https://histor.modelmarket.dev/#crawler; read-only: discover + tools/list)"
+    ],
+    "description": "HISTOR transparency log for MCP tool definitions",
+    "tags": [
+      "archiver"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "inite-aiidentityaudit/",
+      "inite-atlas/",
+      "inite-atlassweep/"
+    ],
+    "url": "https://inite.ai",
+    "instances": [
+      "Mozilla/5.0 (compatible; INITE-AIIdentityAudit/1.0; +https://inite.ai)",
+      "Mozilla/5.0 (compatible; INITE-Atlas/1.0; +https://inite.ai/bot)",
+      "Mozilla/5.0 (compatible; INITE-AtlasSweep/1.0; +https://inite.ai)"
+    ],
+    "description": "INITE audit of how AI sees websites",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "kipraresearch/"
+    ],
+    "url": "https://kiprasec.github.io/kipra-research-site/scanning.html",
+    "instances": [
+      "KipraResearch/1.0 (+https://kiprasec.github.io/kipra-research-site/scanning.html)"
+    ],
+    "description": "Kipra Research internet measurement scanner",
+    "tags": [
+      "scanner",
+      "academic"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "launchbuff/"
+    ],
+    "url": "https://launchbuff.com",
+    "instances": [
+      "Mozilla/5.0 (compatible; LaunchBuff/1.0; +https://launchbuff.com)"
+    ],
+    "description": "LaunchBuff product directory crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "lowdown-scanner/"
+    ],
+    "url": "https://github.com/PetShopBros/lowdown-proxy",
+    "instances": [
+      "lowdown-scanner/0.6.5 cards (+https://github.com/PetShopBros/lowdown-proxy)"
+    ],
+    "description": "Lowdown daily check of MCP servers",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "mareliberum-check/"
+    ],
+    "url": "https://mareliberum.dev/privacy",
+    "instances": [
+      "MareLiberum-Check/1.0 (+https://mareliberum.dev/privacy; reads robots.txt, llms.txt, the home page and the agent card once)"
+    ],
+    "description": "Mare Liberum check of agent cards and robots.txt",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "mcpherebot/"
+    ],
+    "url": "https://github.com/MoizAhmedd/mcp-here",
+    "instances": [
+      "MCPHereBot/1.0 (+https://github.com/MoizAhmedd/mcp-here)"
+    ],
+    "description": "MCP Here crawler that finds MCP servers of websites",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "mcpstationbot/"
+    ],
+    "url": "https://mcpstation.net",
+    "instances": [
+      "MCPStationBot/0.1 (+https://mcpstation.net/methods; report@mcpstation.net)"
+    ],
+    "description": "MCP Station directory crawler",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "nagentreadinessbot/"
+    ],
+    "url": "https://agentready.nagent.ai/agent-readiness/bot",
+    "instances": [
+      "Mozilla/5.0 (compatible; NagentReadinessBot/1.0; +https://agentready.nagent.ai/agent-readiness/bot)"
+    ],
+    "description": "Nagent scanner of AI agent readiness",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "peerpushtrendingcontactharvester/"
+    ],
+    "url": "https://peerpush.net",
+    "instances": [
+      "PeerPushTrendingContactHarvester/0.1 (+https://peerpush.net)"
+    ],
+    "description": "PeerPush contact harvester",
+    "tags": [
+      "advertising"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "poppydirectorybot/"
+    ],
+    "url": "https://personalagentprotocol.directory/about",
+    "instances": [
+      "Mozilla/5.0 (compatible; PoppyDirectoryBot/1.0; +https://personalagentprotocol.directory/about)"
+    ],
+    "description": "Poppy Directory crawler for businesses that work with AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "prongbot/"
+    ],
+    "url": "https://prong.com/bot",
+    "instances": [
+      "ProngBot/1 (+https://prong.com/bot; plugin directory; reads public listings)"
+    ],
+    "description": "Prong crawler for MCP servers and agent plugins",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "protocolprobe/"
+    ],
+    "url": "https://protocolprobe.com",
+    "instances": [
+      "ProtocolProbe/1.0 (+https://protocolprobe.com; hello@protocolprobe.com)"
+    ],
+    "description": "ProtocolProbe endpoint checker",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "reddict-research/"
+    ],
+    "url": "https://reddict.agency",
+    "instances": [
+      "Mozilla/5.0 (compatible; reddict-research/0.2; +https://reddict.agency)"
+    ],
+    "description": "Reddict marketing research crawler",
+    "tags": [
+      "advertising"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "sealkeeperbot/"
+    ],
+    "url": "https://sealkeeper.run/checks",
+    "instances": [
+      "SealKeeperBot/1.0 (+https://sealkeeper.run/checks)"
+    ],
+    "description": "SealKeeper checks of public agent endpoints",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "siftfoxbot/"
+    ],
+    "url": "https://siftfox.com",
+    "instances": [
+      "SiftFoxBot/1.0 (+https://siftfox.com)"
+    ],
+    "description": "SiftFox software directory crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "synthfide-agent-score/",
+      "synthfide-mcp-score/"
+    ],
+    "url": "https://synthfide.com/mcp/",
+    "instances": [
+      "synthfide-agent-score/1 (+https://synthfide.com/agents/)",
+      "synthfide-mcp-score/1 (+https://synthfide.com/mcp/)"
+    ],
+    "description": "Synthfide scoring of AI agents and MCP servers",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "verifymcp-ownersbot/"
+    ],
+    "url": "https://verifymcp.io/docs/build/owners-json",
+    "instances": [
+      "VerifyMCP-OwnersBot/1.0 (+https://verifymcp.io/docs/build/owners-json)"
+    ],
+    "description": "VerifyMCP ownership check of MCP servers",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "vouch-protocol/"
+    ],
+    "url": "https://vouch-protocol.org",
+    "instances": [
+      "vouch-protocol/fetch (+https://vouch-protocol.org)"
+    ],
+    "description": "Vouch Protocol credential fetcher",
+    "tags": [
+      "ai-fetcher"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "zinndigital-engine/"
+    ],
+    "url": "https://zinndigital.com",
+    "instances": [
+      "ZinnDigital-Engine/1.0 (+https://zinndigital.com)"
+    ],
+    "description": "Zinn Digital SEO crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "pulseanalyzerbot/"
+    ],
+    "instances": [],
+    "description": "Product Hunt research crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "strata-observatory/"
+    ],
+    "url": "https://github.com/strataobservatory",
+    "instances": [],
+    "description": "Strata Observatory research crawler",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "gtm-engine/"
+    ],
+    "instances": [
+      "gtm-engine/0.1 (+contact enrichment; no pattern-guessing)"
+    ],
+    "description": "Contact enrichment crawler",
+    "tags": [
+      "advertising"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "autoapply-leadfinder/"
+    ],
+    "instances": [
+      "AutoApply-LeadFinder/1.0 (job-seeker outreach research; respects robots.txt)"
+    ],
+    "description": "Contact finder for job applications",
+    "tags": [
+      "advertising"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "jobbotphonefinder/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; JobBotPhoneFinder/1.0; polite crawler, honours robots.txt)"
+    ],
+    "description": "Phone number crawler for job applications",
+    "tags": [
+      "advertising"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "^job-scan/"
+    ],
+    "instances": [
+      "job-scan/1.0 (personal job search; read-only)"
+    ],
+    "description": "Personal job search crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "neuralese-glassbox-hunter/"
+    ],
+    "instances": [
+      "Neuralese-GlassBox-Hunter/1.0"
+    ],
+    "description": "Neuralese GlassBox Hunter scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "weberbot/"
+    ],
+    "instances": [
+      "WeberBot/0.1 (+https://example.org/scan)"
+    ],
+    "description": "WeberBot scanner",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "gapglebot"
+    ],
+    "instances": [
+      "GapgleBot"
+    ],
+    "description": "GapgleBot web crawler",
+    "tags": [
+      "search-engine"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "incredibleopenresearch/"
+    ],
+    "instances": [
+      "IncredibleOpenResearch/1.0"
+    ],
+    "description": "Open web research crawler",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "^mcp-connect-check/",
+      "^mcp-metadata-check/",
+      "^mcp-oauth-survey/"
+    ],
+    "instances": [
+      "mcp-connect-check/0.2",
+      "mcp-metadata-check/1.0",
+      "mcp-oauth-survey/0.1"
+    ],
+    "description": "Survey of public MCP servers",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "^bookinfo/",
+      "^bookinfo-python/",
+      "^bookinfo-ruby/",
+      "^bookinfo-rust/"
+    ],
+    "url": "https://github.com/shelf-books/bookinfo",
+    "instances": [
+      "bookinfo-python/3.0.0",
+      "bookinfo-python/3.1.0",
+      "bookinfo-ruby/1.0.0",
+      "bookinfo-rust/1.0.0",
+      "bookinfo-rust/1.1.0",
+      "bookinfo-rust/1.1.1",
+      "bookinfo-rust/1.2.0",
+      "bookinfo-rust/1.3.0",
+      "bookinfo/1.0.0",
+      "bookinfo/2.0.0"
+    ],
+    "description": "bookinfo client libraries for book metadata",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/12/26"
   }
 ]
