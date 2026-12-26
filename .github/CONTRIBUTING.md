@@ -91,7 +91,8 @@ A change is merged when
 
 Ruff and `cargo fmt` decide the format, Ruff and Clippy find mistakes, and any warning fails CI. Less
 code beats more code. Self-documenting names, comments only for why, max 90 characters per line, early
-returns, nesting below 4.
+returns, nesting below 4. Every source file starts with the copyright and license lines the others
+have.
 
 ## Releases
 

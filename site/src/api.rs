@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use crate::{catalog::CATALOG, uaid};
 use axum::{
     Json, Router,

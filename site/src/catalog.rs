@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use crate::uaid::{self, CRAWLER_IPS, CRAWLERS, Crawler, RULE_EDGES, open, parse};
 use indexmap::{IndexMap, IndexSet};
 use serde::{

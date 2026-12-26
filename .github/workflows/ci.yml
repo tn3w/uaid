@@ -1,3 +1,6 @@
+# Copyright the uaid contributors
+# SPDX-License-Identifier: Apache-2.0
+
 name: CI
 
 on:
@@ -24,6 +27,20 @@ jobs:
       - run: uv run --locked ruff format --check
       - run: uv run --locked pytest
       - run: uv build
+
+  headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Copyright and license lines
+        run: |
+          for line in "Copyright the uaid contributors" "SPDX-License-Identifier: Apache-2.0"; do
+            git grep -L "$line" -- "*.py" "*.rs" "*.js" "*.css" "*.html" "*.yml" "*.toml" >> missing || true
+          done
+          cat missing
+          test ! -s missing
 
   fuzz:
     runs-on: ubuntu-latest

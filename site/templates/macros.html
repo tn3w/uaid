@@ -1,3 +1,5 @@
+{# Copyright the uaid contributors
+   SPDX-License-Identifier: Apache-2.0 -#}
 {% macro icon(domain, size) -%}
 {% if let Some(domain) = domain -%}
 <img class="icon" src="https://icons.duckduckgo.com/ip3/{{ domain|quote }}.ico" width="{{ size }}" height="{{ size }}" alt="" loading="lazy" referrerpolicy="no-referrer">

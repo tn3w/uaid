@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use super::*;
 use axum::{body::Body, http::Request};
 use std::net::SocketAddr;

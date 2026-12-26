@@ -1,3 +1,6 @@
+// Copyright the uaid contributors
+// SPDX-License-Identifier: Apache-2.0
+
 use axum::middleware::map_request;
 use std::{env, net::SocketAddr};
 use tokio::{
