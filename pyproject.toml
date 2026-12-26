@@ -51,7 +51,7 @@ Changelog = "https://github.com/tn3w/uaid/blob/main/.github/CHANGELOG.md"
 
 [dependency-groups]
 dev = ["pytest", "pytest-cov", "ruff"]
-data = ["dnspython"]
+data = ["dnspython>=2.9.2; python_version >= '3.11'"]
 fuzz = ["atheris; python_version == '3.13'"]
 
 [build-system]
