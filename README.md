@@ -296,3 +296,4 @@ cd site
 gh release download robots -D data -p crawler-info.json -p 'robots-*.json'
 cargo run --release data             # http://127.0.0.1:8000
 ```
+
