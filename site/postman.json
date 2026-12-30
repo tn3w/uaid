@@ -134,7 +134,7 @@
     "name": "User Agent and Bot Check",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {
-      "content": "Free, without a key and open to every website (CORS). Nothing you send is logged. The data is renewed every day.\n\nAnyone can send any user agent. Only `verified` says whether a crawler is genuine.\n\n**Limit:** 1,000 requests in 10 seconds per address, above that 429 for 10 seconds. For more, use it offline: `pip install uaid`, or the [data files](https://ua.tn3w.dev/downloads/).\n\n**Status:** [uptime, response times and traffic](https://status.tn3w.dev/).\n\n**For agents:** MCP server at `https://ua.tn3w.dev/mcp`, instructions at [llms.txt](https://ua.tn3w.dev/llms.txt).\n\nContact Support:\n Name: TN3W",
+      "content": "Free, without a key and open to every website (CORS). Nothing you send is logged. The data is renewed every day.\n\nAnyone can send any user agent. Only `verified` says whether a crawler is genuine.\n\n**Limit:** 1,000 requests in 10 seconds per address, above that 429 for 10 seconds. For more, use it offline: `pip install uaid`, or the [data files](https://ua.tn3w.dev/downloads/).\n\n**Say who you are:** please put a contact link in your `User-Agent`, such as `my-app/1.0 (+https://example.com/contact)`, so that we can write to you if something goes wrong. The same goes for scrapers of the web pages. Thank you!\n\n**Status:** [uptime, response times and traffic](https://status.tn3w.dev/).\n\n**For agents:** MCP server at `https://ua.tn3w.dev/mcp`, instructions at [llms.txt](https://ua.tn3w.dev/llms.txt).\n\nContact Support:\n Name: TN3W",
       "type": "text/plain"
     }
   }
