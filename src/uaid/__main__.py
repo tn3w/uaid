@@ -23,6 +23,7 @@ def main(arguments: list[str]) -> None:
         print(robots_txt(*arguments[1:]), end="")
         return
     lookup = "--lookup" in arguments
+    sys.stdin.reconfigure(errors="replace")
     for line in sys.stdin:
         print(json.dumps(describe(line.rstrip("\r\n"), lookup)))
 

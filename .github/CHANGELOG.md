@@ -3,6 +3,20 @@
 Versions of the Python package. The website and the data files of the
 [`robots` release](https://github.com/tn3w/uaid/releases/tag/robots) are updated in between.
 
+## 2.4.0 (2026-12-30)
+
+- 46 new crawlers, including GeneralRetrievalBot, AgentNativeBot, PromoPilotBot and agentcensus, and
+  79 new user agents
+- `verify` confirms these four
+- AgentNativeBot is no longer taken for VeBot, nor the crawler of wellknown.network for WellKnownBot
+- Crawlers known by a contact address get their name and version, such as Glama
+- `verify` and `networks` no longer take an IPv6 address like `::66.249.66.1` for the IPv4 address in it
+- `lookup=True` asks again after a DNS error instead of remembering it, and survives malformed names
+- Names, versions and models are right after a character that grows in lowercase, and in a user agent
+  that was cut off
+- The command line reads lines that are not valid UTF-8
+- Crawler networks from 2026-12-30, without addresses misread from style sheets
+
 ## 2.3.0 (2026-12-26)
 
 - 54 new crawlers, including AIWebIndex, SofyaBot, Glama and CartographerBot, and 89 new user agents

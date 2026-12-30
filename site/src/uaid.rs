@@ -230,11 +230,10 @@ fn is_model(name: &str) -> bool {
 
 fn android_model<'a>(user_agent: &'a str, lowered: &str) -> Option<&'a str> {
     let tail = &user_agent[lowered.find("android")?..];
-    let last = tail
-        .char_indices()
-        .last()
-        .map_or(0, |(position, _)| position);
-    let end = tail.find(" Build/").or(tail.find(')')).unwrap_or(last);
+    let end = tail
+        .find(" Build/")
+        .or(tail.find(')'))
+        .unwrap_or(tail.len());
     let segments = tail[..end].split(';').skip(1).map(str::trim);
     segments.into_iter().find(|name| is_model(name))
 }
@@ -309,10 +308,14 @@ pub fn identify(user_agent: &str) -> Map<String, Value> {
     if rule.is_some() || !reasons.is_empty() {
         let text = user_agent.replace(SEPARATORS, " ");
         let guessed = || guess(&text.split_whitespace().collect::<Vec<_>>());
-        let pattern = rule
-            .map(|(pattern, _)| pattern)
-            .filter(|text| !text.is_empty());
-        let pattern = pattern.unwrap_or_else(guessed);
+        let ruled = rule.map_or("", |(pattern, _)| pattern);
+        let is_contact = ruled.contains("://") || ruled.contains('@');
+        let guessed = if ruled.is_empty() || is_contact {
+            guessed()
+        } else {
+            ""
+        };
+        let pattern = if guessed.is_empty() { ruled } else { guessed };
         if rule.is_some() {
             reasons.insert(0, "database");
         }
@@ -362,7 +365,11 @@ fn bounds(networks: &[String]) -> Vec<u128> {
 }
 
 pub fn networks(ip: &str) -> Result<Vec<&'static str>, AddrParseError> {
-    let number = number(ip.parse::<IpAddr>()?.to_canonical());
+    let address = ip.parse::<IpAddr>()?.to_canonical();
+    let number = number(address);
+    if address.is_ipv6() && number <= u32::MAX.into() {
+        return Ok(Vec::new());
+    }
     let holding = BOUNDS
         .iter()
         .filter(|(_, bounds)| bounds.partition_point(|bound| *bound <= number) % 2 == 1);
@@ -439,6 +446,13 @@ mod tests {
         assert_eq!(browser["bot"], false);
         assert_eq!(browser["browser"], "Firefox");
         assert_eq!(browser["browser_version"], "128.0");
+        let cut = identify("Mozilla/5.0 (Linux; Android 14; SM-S918B");
+        assert_eq!(cut["model"], "SM-S918B");
+        let glama = identify("Glama/1.0 (+https://glama.ai/bot)");
+        assert_eq!(
+            (&glama["name"], &glama["version"]),
+            (&json!("Glama"), &json!("1.0"))
+        );
         assert_eq!(
             identify(""),
             *json!({"bot": true, "signals": ["no-comment"]})
@@ -463,6 +477,7 @@ mod tests {
         crate::load("data");
         assert_eq!(verify(GOOGLEBOT, "66.249.66.1"), Ok(true));
         assert_eq!(verify(GOOGLEBOT, "::ffff:66.249.66.1"), Ok(true));
+        assert_eq!(verify(GOOGLEBOT, "::66.249.66.1"), Ok(false));
         assert_eq!(verify(GOOGLEBOT, "192.0.2.1"), Ok(false));
         assert!(verify(GOOGLEBOT, "not an ip").is_err());
     }

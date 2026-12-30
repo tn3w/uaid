@@ -8,6 +8,7 @@ from functools import lru_cache
 from ipaddress import IPv4Address, IPv6Address, ip_address
 from itertools import accumulate
 from pathlib import Path
+from string import ascii_lowercase, ascii_uppercase
 
 data = json.loads(Path(__file__).with_name("rules.json").read_text())
 bounds = {key: [*accumulate(deltas)] for key, deltas in data["networks"].items()}
@@ -17,6 +18,8 @@ keywords = (
 ).split()
 not_models = tuple("mobile tablet harmonyos linux windows android opera xbox rv:".split())
 separators = str.maketrans("();,+", "     ")
+# unlike lower(), never changes the length, so positions fit the original text
+lowercase = str.maketrans(ascii_uppercase, ascii_lowercase)
 token_characters = set("abcdefghijklmnopqrstuvwxyz0123456789-_.")
 rule_edges = "^/ ;()"
 max_length = 4096
@@ -31,7 +34,7 @@ def candidates(grams: set[str], index: dict[str, list[int]]) -> list[int]:
 
 
 def match(user_agent: str) -> tuple[str, dict] | None:
-    lowered = "^" + user_agent.lower()
+    lowered = "^" + user_agent.translate(lowercase)
     return first_rule(lowered, trigrams(lowered))
 
 
@@ -55,12 +58,11 @@ def clean(version: str) -> str | None:
     return version if version[:1].isdigit() else None
 
 
-def product(user_agent: str, text: str, pattern: str) -> dict:
-    found = user_agent.lower().find(pattern.lower())
+def product(user_agent: str, text: str, lowered: str, pattern: str) -> dict:
+    found = lowered.find(pattern.translate(lowercase))
     start = max(text.rfind(" ", 0, found), text.rfind("/", 0, found)) + 1
     end = found + len(pattern)
-    word = text[end:].partition(" ")[0]
-    rest, _, version = word.partition("/")
+    rest, _, version = text[end:].partition(" ")[0].partition("/")
     return {"name": user_agent[start:end] + rest, "version": clean(version)}
 
 
@@ -71,10 +73,8 @@ def is_model(name: str) -> bool:
 
 def android_model(user_agent: str, lowered: str) -> str | None:
     tail = user_agent[lowered.find("android") :]
-    end = tail.find(" Build/")
-    segments = tail[: end if end != -1 else tail.find(")")].split(";")[1:]
-    for segment in segments:
-        name = segment.strip()
+    end = " Build/" if " Build/" in tail else ")"
+    for name in map(str.strip, tail.partition(end)[0].split(";")[1:]):
         if is_model(name):
             return name
 
@@ -105,7 +105,7 @@ def signals(lowered: str) -> list[str]:
 
 
 def looks_like_bot(user_agent: str | None) -> bool:
-    lowered = (user_agent or "")[:max_length].lower()
+    lowered = (user_agent or "")[:max_length].translate(lowercase)
     return "(" not in lowered or any(word in lowered for word in keywords)
 
 
@@ -116,18 +116,19 @@ def is_bot(user_agent: str | None) -> bool:
 
 @lru_cache(maxsize=4096)
 def analyze(user_agent: str) -> dict:
-    text, lowered = user_agent.translate(separators), user_agent.lower()
+    text, lowered = user_agent.translate(separators), user_agent.translate(lowercase)
     grams = trigrams("^" + lowered)
     result = describe(user_agent, text, lowered, grams)
     rule = first_rule("^" + lowered, grams)
     reasons = signals(lowered)
     pattern, info = rule or ("", {})
     if rule or reasons:
-        pattern = pattern or guess(text.split())
+        if not pattern or "://" in pattern or "@" in pattern:
+            pattern = guess(text.split()) or pattern
         result["bot"] = True
         result["signals"] = (["database"] if rule else []) + reasons
     if pattern:
-        result |= product(user_agent, text, pattern)
+        result |= product(user_agent, text, lowered, pattern)
     found = {key: value for key, value in result.items() if value not in (None, [])}
     return found | info
 
@@ -146,20 +147,20 @@ def normalize(ip: str) -> IPv4Address | IPv6Address:
 
 
 def networks(ip: str, keys: list[str] | None = None) -> list[str]:
-    number = int(normalize(ip))
+    address = normalize(ip)
+    number = int(address)
+    if address.version == 6 and number < 2**32:
+        return []
     keys = bounds if keys is None else keys
     return [key for key in keys if bisect_right(bounds.get(key, ()), number) % 2]
 
 
 @lru_cache(maxsize=4096)
 def confirmed(address: str, suffixes: tuple[str, ...]) -> bool:
-    try:
-        host = socket.gethostbyaddr(address)[0].lower().rstrip(".")
-        if not host.endswith(suffixes):
-            return False
-        resolved = socket.getaddrinfo(host, None)
-    except OSError:
+    host = socket.gethostbyaddr(address)[0].lower().rstrip(".")
+    if not host.endswith(suffixes):
         return False
+    resolved = socket.getaddrinfo(host, None)
     return any(normalize(info[4][0]) == normalize(address) for info in resolved)
 
 
@@ -169,7 +170,10 @@ def verify(user_agent: str | None, ip: str, lookup: bool = False) -> bool:
     suffixes = crawler.get("rdns", [])
     if networks(address, suffixes + crawler.get("ranges", [])):
         return True
-    return lookup and bool(suffixes) and confirmed(address, tuple(suffixes))
+    try:
+        return lookup and bool(suffixes) and confirmed(address, tuple(suffixes))
+    except (OSError, UnicodeError):
+        return False
 
 
 def agents(*tags: str) -> list[str]:
