@@ -155,7 +155,6 @@
       "Mozilla/5.0 (Linux; Android 5.0; SM-G920A) AppleWebKit (KHTML, like Gecko) Chrome Mobile Safari (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
       "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
-      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.78 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.88 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)",
       "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.107 Mobile Safari/537.36 (compatible; AdsBot-Google-Mobile; +http://www.google.com/mobile/adsbot.html)"
     ],
@@ -2129,13 +2128,6 @@
       "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
       "adidxbot",
       "adidxbot/1.1 (+http://search.msn.com/msnbot.htm)",
-      "adidxbot/2.0 (+http://search.msn.com/msnbot.htm)",
-      "Mozilla/5.0 (Windows Phone 8.1; ARM; Trident/7.0; Touch; rv:11.0; IEMobile/11.0; NOKIA; Lumia 530) like Gecko (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
-      "Mozilla/5.0 (compatible; adidxbot/2.0;  http://www.bing.com/bingbot.htm)",
-      "Mozilla/5.0 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53 (compatible; adidxbot/2.0;  http://www.bing.com/bingbot.htm)",
-      "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53 (compatible; adidxbot/2.0; +http://www.bing.com/bingbot.htm)",
-      "adidxbot/1.1 (+http://search.msn.com/msnbot.htm)",
       "adidxbot/2.0 (+http://search.msn.com/msnbot.htm)"
     ],
     "description": "Bing's advertising index web crawler bot",
@@ -3378,7 +3370,6 @@
     "instances": [
       "Twitterbot/0.1",
       "Twitterbot/1.0",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0"
     ],
     "description": "Twitter web crawler for link previews",
@@ -7448,7 +7439,9 @@
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.59 Safari/537.36 WP.com mShots",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.8195.19 Safari/537.36"
     ],
     "description": "Headless Chrome web crawler for testing",
     "tags": [
@@ -10178,29 +10171,14 @@
       "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 Edg/141.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:158.0) Gecko/20100101 Firefox/158.0 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))"
     ],
     "description": "Meta external agent web crawler bot",
     "tags": [
@@ -11179,21 +11157,6 @@
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 Edg/145.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
-      "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))",
@@ -21090,7 +21053,6 @@
     ],
     "url": "https://opencode.ai/",
     "instances": [
-      "opencode-smartfetch/1.0",
       "opencode-smartfetch/1.0"
     ],
     "description": "Open-source AI coding agent",
@@ -21254,7 +21216,6 @@
       "Mozilla/5.0 (compatible; Qwantbot/1.0_800166; +https://help.qwant.com/bot/)",
       "Mozilla/5.0 (compatible; Qwantbot/1.0_12345; +https://help.qwant.com/bot/)",
       "Mozilla/5.0 (compatible; Qwantbot-news/2.0; +https://help.qwant.com/bot/)",
-      "Mozilla/5.0 (compatible; Qwantbot/1.0; +https://help.qwant.com/bot/)",
       "Mozilla/5.0 (compatible; Qwantbot/1.0; +https://help.qwant.com/bot/)"
     ],
     "description": "Qwant privacy-focused search crawler",
@@ -22840,7 +22801,6 @@
     ],
     "url": "http://deepseek.com/bot",
     "instances": [
-      "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/bot)",
       "Mozilla/5.0 (compatible; DeepSeekBot/1.0; +https://www.deepseek.com/bot)"
     ],
     "description": "DeepSeek AI model training and data collection crawler",
@@ -39063,7 +39023,8 @@
   },
   {
     "match": [
-      "vebot"
+      "^vebot",
+      " vebot"
     ],
     "url": "http://www.veinteractive.com/vebot",
     "instances": [
@@ -39357,7 +39318,6 @@
     ],
     "instances": [
       "WebFetch",
-      "ZCode-WebFetch/0.1 (+https://zcode.ai; coding-agent-cli)",
       "ZCode-WebFetch/0.1 (+https://zcode.ai; coding-agent-cli)"
     ],
     "description": "WebFetch HTTP client",
@@ -45033,8 +44993,7 @@
     "url": "https://leakix.net/",
     "instances": [
       "Lkx-Apache2449TraversalPlugin/0.0.1 (+https://leakix.net/, +https://twitter.com/HaboubiAnis)",
-      "Lkx-TraversalHttpPlugin/0.0.1 (+https://leakix.net/, +https://twitter.com/HaboubiAnis)",
-      "Lkx-Apache2449TraversalPlugin/0.0.1 (+https://leakix.net/, +https://twitter.com/HaboubiAnis)"
+      "Lkx-TraversalHttpPlugin/0.0.1 (+https://leakix.net/, +https://twitter.com/HaboubiAnis)"
     ],
     "description": "LeakIX security checker",
     "tags": [
@@ -46795,7 +46754,6 @@
     ],
     "url": "https://piperic.com/bot",
     "instances": [
-      "PipericBot/1.0 (+https://piperic.com/bot)",
       "PipericBot/1.0 (+https://piperic.com/bot)"
     ],
     "description": "PipericBot crawler",
@@ -63092,7 +63050,8 @@
       "research-reader/"
     ],
     "instances": [
-      "Mozilla/5.0 (compatible; research-reader/1.0)"
+      "Mozilla/5.0 (compatible; research-reader/1.0)",
+      "research-reader/1.0"
     ],
     "description": "Research reader web fetcher",
     "tags": [
@@ -63277,7 +63236,6 @@
     ],
     "url": "https://generalretrieval.com",
     "instances": [
-      "GeneralRetrieval-DocsFetch/1.0 (+https://generalretrieval.com; support@generalretrieval.com; documentation search index; search indexing only; no AI training)",
       "GeneralRetrieval-DocsFetch/1.0 (+https://generalretrieval.com; support@generalretrieval.com; documentation search index; search indexing only; no AI training)"
     ],
     "description": "GeneralRetrieval documentation search indexer",
@@ -63906,9 +63864,6 @@
       "AgentTrustBot/1.0 (id=d579116dc047; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
       "AgentTrustBot/1.0 (id=c479209439c7; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
       "AgentTrustBot/1.0 (id=991341667ec6; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
-      "AgentTrustBot/1.0 (id=991341667ec6; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
-      "AgentTrustBot/1.0 (id=c479209439c7; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
-      "AgentTrustBot/1.0 (id=d579116dc047; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
       "AgentTrustBot/1.0 (+https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)",
       "AgentTrustBot/1.0 (id=f3c4c2b2f2b3; +https://agenttru.st/crawler; purpose=AI agent directory; contact=admin@agenttru.st)"
     ],
@@ -63927,7 +63882,6 @@
     ],
     "url": "https://fontscan.net/fontscanbot",
     "instances": [
-      "Mozilla/5.0 (compatible; FontScanBot/2.0; +https://fontscan.net/fontscanbot; info@fontscan.net)",
       "Mozilla/5.0 (compatible; FontScanBot/2.0; +https://fontscan.net/fontscanbot; info@fontscan.net)"
     ],
     "description": "FontScan web font detection crawler",
@@ -64223,7 +64177,6 @@
       "^ccrawl/"
     ],
     "instances": [
-      "ccrawl/1.0 (company cache; respects robots.txt; to stop crawling of your site, email optout@vmi3713905.contaboserver.net with the subject: unsubscribe yourdomain.com)",
       "ccrawl/1.0 (company cache; respects robots.txt; to stop crawling of your site, email optout@vmi3713905.contaboserver.net with the subject: unsubscribe yourdomain.com)"
     ],
     "description": "Company cache crawler",
@@ -64237,7 +64190,6 @@
       "xaiimageapifetch/"
     ],
     "instances": [
-      "OpenAI File Downloader, XaiImageApiFetch/1.0",
       "OpenAI File Downloader, XaiImageApiFetch/1.0"
     ],
     "description": "xAI image API fetcher for user-supplied image URLs",
@@ -64376,7 +64328,8 @@
       "^public-hosting-procurement/",
       "^isp-information-research/",
       "^open-data catalog research",
-      "^public network research"
+      "^public network research",
+      "^blackburn hosting allocation research/"
     ],
     "instances": [
       "public-ISP-hosting-research/1.0",
@@ -64384,7 +64337,8 @@
       "public-portfolio-research",
       "ISP-information-research/1.0",
       "Open-data catalog research",
-      "public network research"
+      "public network research",
+      "BLACKBURN hosting allocation research/1.0"
     ],
     "description": "Hosting and portfolio market research crawler",
     "tags": [
@@ -65188,7 +65142,9 @@
     "instances": [
       "nemesiis-cve-2026-142748-c/1.0",
       "nemesiis-cve-2026-142748-poc",
-      "nemesiis-go"
+      "nemesiis-go",
+      "nemesiis-aspnet-verify/1.0",
+      "nemesiis-iis-detect/1.0"
     ],
     "description": "Nemesiis vulnerability scanner",
     "tags": [
@@ -66024,5 +65980,695 @@
       "http-library"
     ],
     "addition_date": "2026/12/26"
+  },
+  {
+    "match": [
+      "agentnativebot/"
+    ],
+    "url": "https://crawler.agentnativeco.ai/",
+    "instances": [
+      "Mozilla/5.0 (compatible; AgentNativeBot/1.0; +https://crawler.agentnativeco.ai/)"
+    ],
+    "description": "Agent Native crawler for MCP servers, AI agents and a search index",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30",
+    "rdns": [
+      ".agentnativeco.ai"
+    ],
+    "ranges": [
+      "https://crawler.agentnativeco.ai/ips.json"
+    ]
+  },
+  {
+    "match": [
+      [
+        "wellknownbot/",
+        ".network/bot"
+      ]
+    ],
+    "url": "https://wellknown.network/bot",
+    "instances": [
+      "WellknownBot/0.1 (+https://wellknown.network/bot)"
+    ],
+    "description": "Wellknown crawler and prober of MCP servers",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "generalretrievalbot/"
+    ],
+    "url": "https://generalretrieval.com/bot",
+    "instances": [
+      "GeneralRetrievalBot/1.0 (+https://generalretrieval.com/bot; crawler@generalretrieval.com; AxionOrbital Space Inc.; search index for AI-agent search)"
+    ],
+    "description": "General Retrieval crawler for a search index for AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30",
+    "rdns": [
+      ".crawl.generalretrieval.com"
+    ],
+    "ranges": [
+      "https://keys.generalretrieval.com/crawler-ips.json"
+    ]
+  },
+  {
+    "match": [
+      "agentcensus-crawler/"
+    ],
+    "url": "https://agentcensus.dev/crawler",
+    "instances": [
+      "agentcensus-crawler/1.0 (+https://agentcensus.dev/crawler)"
+    ],
+    "description": "agentcensus crawler of public AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30",
+    "ranges": [
+      "https://agentcensus.dev/crawler"
+    ]
+  },
+  {
+    "match": [
+      "promopilotbot/"
+    ],
+    "url": "https://promopilot.link/bot",
+    "instances": [
+      "Mozilla/5.0 (compatible; PromoPilotBot/1.0; +https://promopilot.link/bot)"
+    ],
+    "description": "PromoPilot SEO crawler for a public link graph",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30",
+    "ranges": [
+      "https://promopilot.link/bot"
+    ]
+  },
+  {
+    "match": [
+      "agensus-probe/"
+    ],
+    "url": "https://agensus.net/probe",
+    "instances": [
+      "Agensus-Probe/0.1 (+https://agensus.net/probe; opt-out: /.well-known/agensus.json)"
+    ],
+    "description": "Agensus probe of MCP servers, AI agents and x402 endpoints",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "agentbouncer-directorydiscovery/"
+    ],
+    "url": "https://agentbouncer.io",
+    "instances": [
+      "AgentBouncer-DirectoryDiscovery/1.0 (+https://agentbouncer.io)",
+      "AgentBouncer-DirectoryDiscovery/1.2 (+https://agentbouncer.io)"
+    ],
+    "description": "AgentBouncer discovery of MCP servers",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "ainet-probe/"
+    ],
+    "instances": [
+      "ainet-probe/0.1 (+https://ainet.149.130.166.34.nip.io)"
+    ],
+    "description": "ainet probe of AI agent endpoints",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "belowquoteagent/"
+    ],
+    "url": "https://belowquote.com/for-agents",
+    "instances": [
+      "BelowQuoteAgent/1.0 (+https://belowquote.com/for-agents)"
+    ],
+    "description": "BelowQuote agent for price comparison",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "bonatracebot/"
+    ],
+    "url": "https://bonatrace.com/bot",
+    "instances": [
+      "BonatraceBot/1.0 (+https://bonatrace.com/bot)"
+    ],
+    "description": "Bonatrace crawler for public registries, key sets and advisories",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "brickbluebot/"
+    ],
+    "url": "https://brick.blue/bot",
+    "instances": [
+      "BrickBlueBot/0.1 (+https://brick.blue/bot; agentic-web registry)"
+    ],
+    "description": "brick.blue registry crawler for AI agents and their tools",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "buenaideabot/"
+    ],
+    "instances": [
+      "BuenaIdeaBot/0.1 (+https://github.com/litaihow/Buena_idea)"
+    ],
+    "description": "BuenaIdeaBot web crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "burlicatalogueprobe/"
+    ],
+    "url": "https://mcp.burli.ai",
+    "instances": [
+      "BurliCatalogueProbe/1 (metadata only; https://mcp.burli.ai)"
+    ],
+    "description": "Burli catalog probe of MCP servers",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "clikdeploy-reachabilityprobe/",
+      "clikdeploybot/"
+    ],
+    "url": "https://clikdeploy.com",
+    "instances": [
+      "ClikDeploy-ReachabilityProbe/1.0 (+https://clikdeploy.com; one GET per connector, invalid credentials only)",
+      "Mozilla/5.0 (compatible; ClikDeployBot/1.0)"
+    ],
+    "description": "ClikDeploy reachability check of connectors",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "entityid-index-crawl/"
+    ],
+    "url": "https://entityid.dev",
+    "instances": [
+      "entityid-index-crawl/0.1 (+https://entityid.dev; reading brand owners' legal notices, brand lists and product pages)"
+    ],
+    "description": "EntityID crawler for brand owners and their brands",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "eukollab-directory/"
+    ],
+    "instances": [
+      "EuKollab-directory/1.0"
+    ],
+    "description": "EuKollab directory crawler",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "foundrymcpcustodyatlas/"
+    ],
+    "url": "https://github.com/sapphire-japan",
+    "instances": [
+      "FoundryMcpCustodyAtlas/1.0 (+https://github.com/sapphire-japan; RFC9309-Compliant; Zero-PII)"
+    ],
+    "description": "Foundry survey of who operates MCP servers",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^latlas/"
+    ],
+    "url": "https://latlas.dev/methode",
+    "instances": [
+      "LAtlas/0.1 (+https://latlas.dev/methode)"
+    ],
+    "description": "L'Atlas weekly test of MCP servers",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "nordic-gtm-map"
+    ],
+    "url": "https://danielsfita.com/nordic-gtm-map",
+    "instances": [
+      "Mozilla/5.0 (compatible; nordic-gtm-map; +https://danielsfita.com/nordic-gtm-map)"
+    ],
+    "description": "Nordic GTM Map crawler for the sales and marketing tools of companies",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "openagentrankbot/"
+    ],
+    "url": "https://openagentrank.com",
+    "instances": [
+      "OpenAgentRankBot/0.1 (+https://openagentrank.com; opt-out form https://openagentrank.contact-53a.workers.dev/)"
+    ],
+    "description": "OpenAgentRank search engine for AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "peskyhumansregistry/"
+    ],
+    "url": "https://peskyhumans.ai/docs/get-listed/how-listing-works/",
+    "instances": [
+      "PeskyHumansRegistry/1.0 (+https://peskyhumans.ai/docs/get-listed/how-listing-works/)"
+    ],
+    "description": "Pesky Humans registry crawler for agent catalogs",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "prowlbot/"
+    ],
+    "url": "https://prowlrank.com",
+    "instances": [
+      "ProwlBot/1.0 (https://prowlrank.com; contact@prowlrank.com)"
+    ],
+    "description": "Prowl crawler for APIs that AI agents can use",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "toolhandbot/"
+    ],
+    "url": "https://webmcpagency.com/bot",
+    "instances": [
+      "ToolhandBot/1.0 (+https://webmcpagency.com/bot) MCP-tester"
+    ],
+    "description": "webmcpagency tester of MCP servers and websites",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      " van/"
+    ],
+    "url": "https://thevan.app",
+    "instances": [
+      "Mozilla/5.0 (compatible; VAN/1.0; +https://thevan.app)"
+    ],
+    "description": "VAN crawler that finds business partners",
+    "tags": [
+      "advertising"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "snipd/"
+    ],
+    "url": "https://www.snipd.com",
+    "instances": [
+      "Snipd/1.0 (https://www.snipd.com) contact: company@snipd.com"
+    ],
+    "description": "Snipd podcast app",
+    "tags": [
+      "feed-reader"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "agent-card-research-probe/"
+    ],
+    "instances": [],
+    "description": "ZeroFox security research probe of agent cards",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^agent-collector/"
+    ],
+    "instances": [
+      "agent-collector/0.1 (+agent discovery; no payment is made)"
+    ],
+    "description": "Discovery crawler for AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^agent-index/"
+    ],
+    "instances": [
+      "agent-index/0.1 (read-only research crawler; low rate)"
+    ],
+    "description": "Research crawler for an index of AI agents",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^bot-catalogue/"
+    ],
+    "instances": [
+      "bot-catalogue/1.0"
+    ],
+    "description": "Crawler for a catalog of bots",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^mcp-catalog-scout"
+    ],
+    "instances": [
+      "mcp-catalog-scout"
+    ],
+    "description": "Catalog crawler for MCP servers",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^lyric connector catalog"
+    ],
+    "instances": [
+      "Lyric connector catalog"
+    ],
+    "description": "Lyric catalog of connectors",
+    "tags": [
+      "ai-crawler"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^dcr-probe/"
+    ],
+    "instances": [
+      "dcr-probe/1"
+    ],
+    "description": "Probe of OAuth dynamic client registration",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "ragentis-cloud"
+    ],
+    "instances": [
+      "ragentis-cloud"
+    ],
+    "description": "Ragentis cloud fetcher",
+    "tags": [
+      "ai-fetcher"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "scyron-connections/"
+    ],
+    "instances": [
+      "Scyron-Connections/1"
+    ],
+    "description": "Scyron connection check",
+    "tags": [
+      "ai-fetcher"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^researchharvester/"
+    ],
+    "instances": [
+      "ResearchHarvester/1.0 (automated research client)"
+    ],
+    "description": "Automated research client",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "bot-research-checker/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; bot-research-checker/0.1)"
+    ],
+    "description": "Checker for bot research",
+    "tags": [
+      "academic"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "saas catalog check"
+    ],
+    "instances": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SaaS catalog check"
+    ],
+    "description": "SaaS catalog check",
+    "tags": [
+      "seo"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^censys-agent"
+    ],
+    "instances": [
+      "Censys-Agent",
+      "censys-agent"
+    ],
+    "description": "Scanner that calls itself Censys, but does not come from its networks",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^linux gnu ("
+    ],
+    "instances": [
+      "Linux Gnu (cow)"
+    ],
+    "description": "Internet scanner of an unknown operator",
+    "tags": [
+      "scanner"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      " sitecheck/"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; sitecheck/1.0)"
+    ],
+    "description": "Site check of an unknown operator",
+    "tags": [
+      "monitoring"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^boktraven cover collector/"
+    ],
+    "url": "https://boktraven.se",
+    "instances": [
+      "Boktraven cover collector/1.0 (+https://boktraven.se)"
+    ],
+    "description": "Boktraven cover collector for its book catalog",
+    "tags": [
+      "social-preview"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^chapterminted/"
+    ],
+    "url": "https://chapterminted.com",
+    "instances": [
+      "ChapterMinted/1.0 (https://chapterminted.com; hi@chapterminted.com)"
+    ],
+    "description": "ChapterMinted bookstore fetcher for book metadata",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^entremargenscatalog/"
+    ],
+    "url": "https://nickleituras.com.br",
+    "instances": [
+      "EntremargensCatalog/1.0 (+https://nickleituras.com.br)"
+    ],
+    "description": "Entremargens reading app fetcher for book metadata",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^nidobookscatalog/"
+    ],
+    "url": "https://nidobooks.com",
+    "instances": [
+      "NidoBooksCatalog/1.0 (https://nidobooks.com)"
+    ],
+    "description": "Nido Books fetcher for book metadata",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      [
+        "^folio/",
+        "/folio)"
+      ]
+    ],
+    "url": "https://github.com/pernambucopirate/Folio",
+    "instances": [
+      "Folio/5.0 (https://github.com/pernambucopirate/Folio)"
+    ],
+    "description": "Folio reading tracker for Android",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/12/30"
+  },
+  {
+    "match": [
+      "^unshelved/",
+      "^krazyshelf/",
+      "^bookchallenge/",
+      "^familybookmanager/",
+      "^ouroboros/",
+      "^booklist/",
+      "^audiobookbuilder/",
+      "^bibliotecafamiliar/",
+      "^diariodelectura/",
+      "^emininkutuphane/",
+      "^librarycoverreview/",
+      "^obsidian-vault-books/",
+      "^organizer-android/",
+      "^school library catalogue reconciliation",
+      "^shelfmark/",
+      "^unreadbookcatalogue/"
+    ],
+    "instances": [
+      "AudiobookBuilder/0.1 (ISBN metadata lookup)",
+      "BibliotecaFamiliar/1.0 (personal bibliographic cover lookup)",
+      "BookChallenge/1.2.1",
+      "BookChallenge/1.2.2",
+      "BookChallenge/1.2.3",
+      "BookChallenge/1.2.4",
+      "BookChallenge/1.2.5",
+      "BookList/1.1.0 (personal reading discovery)",
+      "DiarioDeLectura/0.3 (Android personal reading journal)",
+      "EmininKutuphane/1.0 (Android Book Search)",
+      "FamilyBookManager/1.0 (family book catalog)",
+      "KrazyShelf/0.1 (personal build based on Shelf)",
+      "KrazyShelf/0.2 (personal build based on Shelf)",
+      "KrazyShelf/0.3 (personal build based on Shelf)",
+      "LibraryCoverReview/1.1 (OpenAI Codex GPT-6, bibliographic research)",
+      "Organizer-Android/0.1 (personal bibliography lookup)",
+      "Ouroboros/1.0",
+      "Ouroboros/1.0 (interactive book search)",
+      "School Library Catalogue Reconciliation (bibliographic metadata)",
+      "Shelfmark/3.2 (personal book series catalog)",
+      "UnreadBookCatalogue/1.0 (local author verification)",
+      "Unshelved/1.0 (book cover import)",
+      "Unshelved/1.4.1 (book cover comparison)",
+      "Unshelved/1.4.1 (public edition comparison)",
+      "obsidian-vault-books/1.0 (personal, non-commercial use)"
+    ],
+    "description": "Personal book catalogs that look up metadata and covers",
+    "tags": [
+      "http-library"
+    ],
+    "addition_date": "2026/12/30"
   }
 ]

@@ -37,6 +37,7 @@ BROWSERS = read_lines("browsers.txt")
 def test_entries_are_valid():
     rules = [json.dumps(rule) for crawler in CRAWLERS for rule in crawler["match"]]
     assert len(rules) == len(set(rules))
+    assert len(INSTANCES) == len(set(INSTANCES))
     assert all(rule == rule.lower() for rule in rules)
     assert all(crawler["match"] and crawler["description"] for crawler in CRAWLERS)
     assert all(TAGS.issuperset(crawler["tags"]) for crawler in CRAWLERS)
@@ -322,7 +323,9 @@ def test_verify_confirms_crawler_networks():
     assert not uaid.verify(None, address)
 
 
-@pytest.mark.parametrize("address", ["127.0.0.1", "8.8.8.8", "::1", "2001:db8::1"])
+@pytest.mark.parametrize(
+    "address", ["127.0.0.1", "8.8.8.8", "::1", "2001:db8::1", "::66.249.66.1"]
+)
 def test_verify_rejects_foreign_addresses(address):
     assert uaid.networks(address) == []
     assert not uaid.verify(GOOGLEBOT, address)
@@ -425,6 +428,21 @@ def test_verify_lookup_treats_dns_errors_as_unverified(monkeypatch):
     assert not uaid.verify(GOOGLEBOT, LOOKUP_ADDRESS, lookup=True)
 
 
+def test_verify_lookup_retries_after_a_dns_error(monkeypatch):
+    fake_dns(monkeypatch, "crawl.googlebot.com", [LOOKUP_ADDRESS])
+    with monkeypatch.context() as broken:
+        broken.setattr(uaid.socket, "gethostbyaddr", fail_dns)
+        assert not uaid.verify(GOOGLEBOT, LOOKUP_ADDRESS, lookup=True)
+    assert uaid.verify(GOOGLEBOT, LOOKUP_ADDRESS, lookup=True)
+
+
+def test_verify_lookup_rejects_malformed_names(monkeypatch):
+    resolve = uaid.socket.getaddrinfo
+    fake_dns(monkeypatch, "a..googlebot.com", [LOOKUP_ADDRESS])
+    monkeypatch.setattr(uaid.socket, "getaddrinfo", resolve)
+    assert not uaid.verify(GOOGLEBOT, LOOKUP_ADDRESS, lookup=True)
+
+
 def test_verify_lookup_skips_dns_without_rdns_suffixes(monkeypatch):
     monkeypatch.setattr(uaid.socket, "gethostbyaddr", pytest.fail)
     assert not uaid.verify("curl/8.4.0", LOOKUP_ADDRESS, lookup=True)
@@ -445,6 +463,24 @@ def test_identify_caches_without_sharing_results():
     assert uaid.identify(GOOGLEBOT)["signals"]
 
 
+def test_positions_fit_characters_that_grow_in_lowercase():
+    found = uaid.identify("\u0130\u0130 FooBot/1.2 (Linux; Android 14) Chrome/120.0.1")
+    assert (found["name"], found["version"]) == ("FooBot", "1.2")
+    assert (found["os_version"], found["browser_version"]) == ("14", "120.0.1")
+
+
+def test_model_of_an_unclosed_comment_is_complete():
+    assert (
+        uaid.identify("Mozilla/5.0 (Linux; Android 14; SM-S918B")["model"] == "SM-S918B"
+    )
+
+
+def test_crawlers_matched_by_their_contact_are_named():
+    found = uaid.identify("Glama/1.0 (+https://glama.ai/bot)")
+    assert (found["name"], found["version"]) == ("Glama", "1.0")
+    assert uaid.identify("hello@knows.is")["name"] == "hello@knows.is"
+
+
 def test_long_user_agents_are_cut():
     agent = "Mozilla/5.0 (X11) " + "a" * uaid.max_length + " Googlebot/2.1"
     assert not uaid.is_bot(agent)
@@ -461,7 +497,8 @@ def test_robots_txt_path_rejects_line_breaks():
 
 
 def run_cli(monkeypatch, capsys, arguments, stdin=""):
-    monkeypatch.setattr("sys.stdin", io.StringIO(stdin))
+    lines = io.BytesIO(stdin.encode(errors="surrogateescape"))
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(lines, encoding="utf-8"))
     monkeypatch.setattr("sys.argv", ["uaid", *arguments])
     runpy.run_module("uaid", run_name="__main__")
     return capsys.readouterr().out
@@ -480,6 +517,10 @@ def test_cli_describes_each_line(monkeypatch, capsys):
         True,
     )
     assert rows[2]["verified"] is False
+
+
+def test_cli_reads_invalid_utf8(monkeypatch, capsys):
+    assert '"name": "curl' in run_cli(monkeypatch, capsys, [], "curl/8.4.0 \udcff\n")
 
 
 def test_cli_lookup_flag_enables_dns(monkeypatch, capsys):

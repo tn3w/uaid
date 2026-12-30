@@ -12,6 +12,7 @@ import urllib.request
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -24,8 +25,9 @@ DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
 NAMESERVERS = ["1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4", "9.9.9.9", "149.112.112.112"]
 HEADERS = {"User-Agent": "uaid-crawler-ips/1.0 (+https://github.com/tn3w/uaid)"}
 SAMPLES = 6
+MIN_PREFIX = 8
 OUTPUT = Path("data/crawler-ips.json")
-ADDRESS = re.compile(r"[0-9a-fA-F:.]+(?:/\d{1,3})?")
+ADDRESS = re.compile(r"[0-9a-fA-F:.]+(?:/\d{1,3})?(?![\w:])")
 LINKED_LIST = re.compile(r"https?://[^\"'\s<>]*ip[^\"'\s<>]*\.(?:json|txt)", re.I)
 
 CRAWLERS = json.loads(Path("data/crawlers.json").read_text())
@@ -193,7 +195,7 @@ def download(url):
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             return response.read().decode(errors="replace")
-    except OSError as error:
+    except (OSError, HTTPException) as error:
         print(f"keeping the previous networks of {url}: {error}")
 
 
@@ -210,7 +212,7 @@ def extract(text):
             network = ipaddress.ip_network(candidate, strict=False)
         except ValueError:
             continue
-        if network.is_global:
+        if network.is_global and network.prefixlen >= MIN_PREFIX:
             networks.append(network)
     return collapse(networks)
 
@@ -218,15 +220,15 @@ def extract(text):
 def main():
     groups = scan(sys.argv[1])
     confirmed = asyncio.run(confirm(groups))
+    if not confirmed:
+        sys.exit("no name resolves, is DNS blocked?")
     rdns = {suffix: collapse(to_networks(confirmed[suffix])) for suffix in SUFFIXES}
     urls = sorted({url for crawler in CRAWLERS for url in crawler.get("ranges", [])})
     with ThreadPoolExecutor(16) as pool:
         texts = dict(zip(urls, pool.map(download, urls), strict=True))
     previous = json.loads(OUTPUT.read_text())["ranges"]
     ranges = {
-        url: previous.get(url, [])
-        if text is None
-        else extract(with_linked_lists(url, text))
+        url: extract(with_linked_lists(url, text or "")) or previous.get(url, [])
         for url, text in texts.items()
     }
     output = {"date": date.today().isoformat(), "rdns": rdns, "ranges": ranges}
