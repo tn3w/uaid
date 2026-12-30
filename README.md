@@ -19,6 +19,12 @@ crawler with robots.txt stats, and a free JSON API.
 [Changes](.github/CHANGELOG.md) · [Contributing](.github/CONTRIBUTING.md) ·
 [Security](.github/SECURITY.md) · [Report a bug](https://github.com/tn3w/uaid/issues)
 
+## API
+
+The [API](https://ua.tn3w.dev/docs) is free and needs no key.
+[`openapi.json`](https://ua.tn3w.dev/openapi.json) describes every request and field in the
+OpenAPI 3.1 format, to generate a client or give to an AI assistant.
+
 [![Run in Postman](https://run.pstmn.io/button.svg)](https://god.gw.postman.com/run-collection/60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e?action=collection%2Ffork&source=rip_markdown&collection-url=entityId%3D60993900-f15f5be3-155e-403e-8f43-5e2e9c99923e%26entityType%3Dcollection%26workspaceId%3D61ef819d-90b0-44c4-b83b-412733065f77)
 
 Every request of the API, also as [postman.json](site/postman.json) to import.
@@ -292,7 +298,7 @@ A daily workflow refreshes `crawler-ips.json` and publishes it, along with more 
 ## Website
 
 `site/` is [ua.tn3w.dev](https://ua.tn3w.dev) as one Rust program: the pages and the JSON
-API, described in [openapi.json](https://ua.tn3w.dev/docs), and an MCP server for agents at `/mcp`.
+API, described in [openapi.json](https://ua.tn3w.dev/openapi.json), and an MCP server for agents at `/mcp`.
 It reads the data once from a directory, the files are also at
 [ua.tn3w.dev/downloads/](https://ua.tn3w.dev/downloads/). `--check <directory>` only tests them.
 
