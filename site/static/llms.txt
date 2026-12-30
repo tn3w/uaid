@@ -8,6 +8,11 @@ whether a crawler is genuine.
 
 Every page is markdown with `Accept: text/markdown`, such as `https://ua.tn3w.dev/crawlers/googlebot/`.
 
+## Say who you are
+
+Please put a contact link in your `User-Agent`, such as `my-app/1.0 (+https://example.com/contact)`,
+so that we can write to you if something goes wrong. The same goes for scrapers of the web pages. Thank you!
+
 ## API
 
 - [OpenAPI](https://ua.tn3w.dev/openapi.json): every request and the full schema of the answers

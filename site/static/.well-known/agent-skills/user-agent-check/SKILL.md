@@ -8,6 +8,9 @@ description: Identify the browser, operating system, device or crawler behind a 
 Use the free API at https://ua.tn3w.dev. It needs no key. With MCP, use the tools
 `analyze_user_agent` and `generate_robots_txt` of https://ua.tn3w.dev/mcp instead.
 
+Please send a `User-Agent` with a contact link of whoever runs you, such as
+`my-app/1.0 (+https://example.com/contact)`, also when you read the web pages.
+
 | Question | Request |
 | --- | --- |
 | What is this user agent? | `GET /api?ua={user agent}`, JSON |
